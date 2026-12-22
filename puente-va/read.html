@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' blob: https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <link rel="stylesheet" href="css/demo.css">
+  <script src="js/demo.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo: Spanish reader — Puente VA</title>
+  <link rel="canonical" href="https://puenteva.com/read">
+  <meta name="description" content="Read Spanish with Puente VA: tap any word for its English meaning, get explanations, and listen to the text read aloud.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="img/app/icon.svg" type="image/svg+xml">
+  <script src="js/i18n-es.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/embed.js"></script>
+  <meta name="theme-color" content="#1f5c5a">
+  <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Puente VA">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <script src="js/assistant.js" defer></script>
+</head>
+<body data-page="reader">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Puente VA home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Puente VA
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="news.html">News</a></li>
+          <li><a href="roles.html">Roles</a></li>
+          <li class="nav-drop">
+            <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="nav-career-menu">Learning Resources</button>
+            <ul class="nav-drop-menu" id="nav-career-menu">
+              <li><a href="career.html?c=construction">Construction Basics</a></li>
+              <li><a href="career.html?c=design">Graphic Designing</a></li>
+              <li><a href="career.html?c=spanish">Spanish Learning</a></li>
+              <li><a href="library.html">VA Library</a></li>
+            </ul>
+          </li>
+          <li class="nav-drop">
+            <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="nav-free-menu">Free Tools</button>
+            <ul class="nav-drop-menu" id="nav-free-menu">
+              <li><a href="toolkit.html#career/resume">Resume Builder</a></li>
+              <li><a href="toolkit.html#invoices">Invoice Generator</a></li>
+              <li><a href="toolkit.html#expenses">Expenses Calculator</a></li>
+            </ul>
+          </li>
+          <li class="nav-btn nav-btn-dark"><a href="signup.html?as=employer&amp;next=hire.html">Post a job</a></li>
+          <li class="nav-btn nav-btn-alt"><a href="jobs.html">Find jobs</a></li>
+          <li class="nav-text"><a href="login.html" data-account-link>Log in</a></li>
+          <li class="nav-text"><a href="signup.html" data-signup-link>Sign up</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="learn-main">
+    <div class="wrap article-wrap">
+      <p class="article-back"><a href="career.html?c=spanish">← Spanish Learning</a></p>
+      <div class="reader" data-reader><p class="muted">Loading…</p></div>
+    </div>
+  </main>
+
+  <footer class="home-footer">
+    <div class="wrap">
+      <ul class="home-footer-links">
+        <li><a href="https://www.facebook.com/groups/1204661668735662" target="_blank" rel="noopener">Join our Facebook group</a></li>
+        <li><a href="construction-spanish.html">Construction Spanish glossary</a></li>
+        <li><a href="construction-spanish-phrases.html">Construction Spanish phrases</a></li>
+        <li><a href="hire-bilingual-assistant-construction.html">Hire a bilingual assistant</a></li>
+        <li><a href="construction-estimator-virtual-assistant-cost.html">Estimating assistant cost</a></li>
+        <li><a href="hispanic-construction-workforce-statistics.html">Hispanic construction workforce stats</a></li>
+        <li><a href="construction-calculators.html">Construction calculators</a></li>
+        <li><a href="construction-planner.html">Schedule planner</a></li>
+        <li><a href="resume-ats-checker.html">Resume ATS checker</a></li>
+        <li><a href="jobs.html">Find jobs</a></li>
+        <li><a href="signup.html?as=employer&amp;next=hire.html">Post a job</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="roles.html">Roles</a></li>
+        <li><a href="career.html">Learning Resources</a></li>
+        <li><a href="https://puenteva.com/app">Get the app</a></li>
+        <li data-lang-only="en"><a href="help.html">Help</a></li>
+        <li data-lang-only="es" lang="es"><a href="es/soporte.html">Soporte en español</a></li>
+      </ul>
+      <ul class="home-footer-links home-footer-legal">
+        <li>© <span id="year">2026</span> Puente VA</li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth-ui.js?v=20261222b"></script>
+  <script src="js/main.js"></script>
+  <script src="js/learn.js"></script>
+<script src="js/paypal-logo.js" defer></script>
+</body>
+</html>

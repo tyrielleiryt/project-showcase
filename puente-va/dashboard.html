@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' blob: https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <link rel="stylesheet" href="css/demo.css">
+  <script src="js/demo.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo: Dashboard — Puente VA</title>
+  <link rel="canonical" href="https://puenteva.com/dashboard">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="img/app/icon.svg" type="image/svg+xml">
+  <script src="js/i18n-es.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/embed.js"></script>
+  <meta name="theme-color" content="#1f5c5a">
+  <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Puente VA">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <script src="js/assistant.js" defer></script>
+</head>
+<body data-page="dashboard">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Puente VA home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Puente VA
+      </a>
+      <nav class="app-nav" aria-label="Account">
+        <a class="app-nav-link" href="dashboard.html" aria-current="page">Dashboard</a>
+        <a class="app-nav-link" href="talent.html">Find specialists</a>
+        <a class="app-nav-link" href="messages.html">Messages <span class="nav-badge" data-unread hidden></span></a>
+        <a class="app-nav-link" href="career.html">Client Resources</a>
+        <a class="app-nav-link" href="toolkit.html#hr/pipeline">HR Desk</a>
+        <button type="button" class="btn-link" data-logout>Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="tk-main dash-main">
+    <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+    <div class="tk-shell">
+      <aside class="tk-side" aria-label="Client menu">
+        <p class="tk-side-title">Client Toolkit <span class="tk-free">Free</span></p>
+        <nav class="tk-side-nav">
+          <a href="dashboard.html" aria-current="page"><span aria-hidden="true">⌂</span> Dashboard</a>
+          <a href="toolkit.html#hrhub" data-also="#hr"><span aria-hidden="true">▦</span> HR &amp; Recruiting Desk</a>
+          <p class="tk-side-group" aria-hidden="true">Hiring</p>
+          <a href="hire.html" class="tk-in-group"><span aria-hidden="true">＋</span> Post a job</a>
+          <a href="talent.html" class="tk-in-group"><span aria-hidden="true">⌕</span> Find specialists</a>
+          <a href="messages.html" class="tk-in-group"><span aria-hidden="true">✆</span> Messages</a>
+          <a href="plans.html" class="tk-in-group"><span aria-hidden="true">◆</span> Plans</a>
+          <a href="team.html" class="tk-in-group"><span aria-hidden="true">☺</span> Team</a>
+        </nav>
+      </aside>
+
+      <div class="tk-view">
+        <p class="app-loading muted" data-loading>Loading your dashboard…</p>
+        <div data-app hidden>
+          <div class="tk-head">
+            <div>
+              <span class="eyebrow">Employer dashboard</span>
+              <h1 class="tk-title" data-company-name></h1>
+              <p class="tk-sub">Your job posts, applicants and balance in one place.</p>
+              <p class="small muted" data-signed-in-as hidden></p>
+            </div>
+            <div class="tk-actions"><a class="btn btn-primary" href="hire.html">Post a construction job</a></div>
+          </div>
+
+          <form class="dash-search" data-dash-search data-search-to="talent.html" role="search" aria-label="Search roles to hire">
+            <span class="dash-search-ic" aria-hidden="true"></span>
+            <input type="search" name="q" placeholder="Search roles or skills to hire" aria-label="Search roles or skills to hire" autocomplete="off">
+          </form>
+          <section class="dash-strength is-highlight dash-setup" aria-labelledby="setup-h" data-dash-setup hidden>
+            <div class="dash-strength-head"><div><h2 id="setup-h">Finish setting up your company</h2><p class="small">A logo and a short description help specialists trust your job posts.</p></div><strong class="dash-strength-pct" data-setup-pct></strong></div>
+            <div class="dash-meter" aria-hidden="true"><span data-setup-bar></span></div>
+            <ul class="dash-steps" data-setup-list></ul>
+          </section>
+          <nav class="dash-shortcuts" aria-label="Shortcuts">
+            <a class="dash-shortcut" href="hire.html"><img class="dash-shortcut-img" src="img/cdash/post.jpg" alt="" width="400" height="300" loading="lazy"><span class="dash-shortcut-label">Post a job</span></a>
+            <a class="dash-shortcut" href="placements.html"><img class="dash-shortcut-img" src="img/cdash/hirewithus.svg" alt="" width="400" height="300" loading="lazy"><span class="dash-shortcut-label">Hire with Puente VA</span></a>
+            <a class="dash-shortcut" href="talent.html"><img class="dash-shortcut-img" src="img/cdash/specialists.jpg" alt="" width="400" height="300" loading="lazy"><span class="dash-shortcut-label">Find specialists</span></a>
+            <a class="dash-shortcut" href="messages.html"><img class="dash-shortcut-img" src="img/cdash/messages.jpg" alt="" width="400" height="300" loading="lazy"><span class="dash-shortcut-label">Messages</span></a>
+            <a class="dash-shortcut" href="toolkit.html#hr/pipeline"><img class="dash-shortcut-img" src="img/cdash/pipeline.jpg" alt="" width="400" height="300" loading="lazy"><span class="dash-shortcut-label">Pipeline</span></a>
+            <a class="dash-shortcut" href="toolkit.html#hr/interviews"><img class="dash-shortcut-img" src="img/cdash/interviews.jpg" alt="" width="400" height="300" loading="lazy"><span class="dash-shortcut-label">Interviews</span></a>
+            <a class="dash-shortcut" href="toolkit.html#hr/schedule"><img class="dash-shortcut-img" src="img/cdash/schedule.jpg" alt="" width="400" height="300" loading="lazy"><span class="dash-shortcut-label">Schedule</span></a>
+            <a class="dash-shortcut" href="plans.html"><img class="dash-shortcut-img" src="img/cdash/plans.jpg" alt="" width="400" height="300" loading="lazy"><span class="dash-shortcut-label">Plans</span></a>
+            <a class="dash-shortcut" href="team.html"><img class="dash-shortcut-img" src="img/cdash/team.jpg" alt="" width="400" height="300" loading="lazy"><span class="dash-shortcut-label">Team</span></a>
+          </nav>
+          <section class="dash-board" aria-labelledby="board-h" data-client-board hidden>
+            <div class="dash-forme-head"><h2 id="board-h">Your specialists</h2><span class="small muted" data-board-count></span></div>
+            <p class="dash-board-alert" data-board-alert hidden></p>
+            <div class="board-list" data-board-list></div>
+          </section>
+          <section class="dash-forme dash-newest" aria-labelledby="recent-title" data-dash-recent hidden>
+            <div class="dash-forme-head"><h2 id="recent-title">Newest applicants</h2><a class="small" href="toolkit.html#hr/pipeline">Open the pipeline →</a></div>
+            <ul class="dash-forme-list" data-dash-recent-list></ul>
+          </section>
+          <section class="dash-roles" data-dash-roles data-mode="hire"></section>
+          <div class="tk-stats dash-stats" data-dash-stats></div>
+          <section class="tk-tip dash-attention" data-dash-attention hidden aria-label="Needs your attention"></section>
+
+          <div class="app-grid dash-grid">
+            <div class="app-col">
+              <section class="card app-card" id="jobs" aria-labelledby="jobs-title">
+                <div class="app-card-head">
+                  <h2 id="jobs-title">Your job posts</h2>
+                  <span class="small muted" data-jobs-count></span>
+                </div>
+                <ul class="job-list" data-job-list></ul>
+                <div class="empty-state" data-jobs-empty hidden>
+                  <p><strong>No job posts yet.</strong> Create one with the job post builder: pick the construction tasks, software and languages you need.</p>
+                  <a class="btn btn-secondary" href="hire.html">Create a job post</a>
+                </div>
+              </section>
+
+              <section class="card app-card" aria-labelledby="profile-title">
+                <details class="profile-details">
+                  <summary><h2 id="profile-title">Company profile</h2><span class="small muted">Edit</span></summary>
+                  <div data-profile-home></div>
+                </details>
+              </section>
+            </div>
+
+            <aside class="app-side" id="balance" aria-label="Plan and balance">
+              <details class="card sub-widget plan-widget dash-fold" data-plan-card hidden aria-labelledby="plan-title">
+                <summary class="sub-head"><h2 id="plan-title">Your plan</h2><span class="tier-badge" data-plan-badge></span></summary>
+                <p class="small" data-plan-text></p>
+                <div class="sub-upgrade" data-plan-actions></div>
+              </details>
+              <details class="card sub-widget dash-fold" data-sub-widget id="balance-card" aria-labelledby="sub-title">
+                <summary class="sub-head"><h2 id="sub-title">Balance</h2><strong class="wallet-sum" data-balance-sum>…</strong></summary>
+                <p class="wallet-balance" data-wallet-balance>…</p>
+                <p class="small muted" data-wallet-note>Pays for clicks on sponsored jobs.</p>
+                <p class="small wallet-freecredit" data-wallet-free hidden></p>
+                <div class="sub-upgrade">
+                  <button type="button" class="btn btn-primary btn-block" data-add-funds>Add funds</button>
+                </div>
+                <div class="wallet-pending" data-wallet-pending hidden></div>
+                <ul class="check-list small wallet-free">
+                  <li>Read every application for free</li>
+                  <li>Replying to applicants is always free</li>
+                  <li>Your balance pays for Pro and sponsored jobs</li>
+                </ul>
+                <details class="wallet-activity">
+                  <summary>Recent activity</summary>
+                  <ul class="wallet-activity-list" data-wallet-activity></ul>
+                </details>
+              </details>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <template data-profile-template>
+    <form class="profile-form" data-profile-form novalidate>
+      <div class="field-row">
+        <div class="field" data-field>
+          <label for="p-company_name">Company name<span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="p-company_name" name="company_name" required maxlength="120" autocomplete="organization">
+          <p class="field-error"></p>
+        </div>
+        <div class="field" data-field>
+          <label for="p-website">Website <span class="optional">(optional)</span></label>
+          <input type="url" id="p-website" name="website" maxlength="200" inputmode="url" placeholder="example.com">
+          <p class="field-error"></p>
+        </div>
+      </div>
+      <div class="field logo-field" data-field data-logo-field data-required>
+              <span class="label" id="p-logo-lbl">Company logo<span class="req" aria-hidden="true">*</span></span>
+              <div class="logo-pick">
+                <div class="logo-pick-preview" data-logo-preview aria-hidden="true"></div>
+                <div class="logo-pick-side">
+                  <label class="btn btn-secondary btn-sm logo-pick-btn" for="p-logo-file" tabindex="0">Upload logo</label>
+                  <input type="file" id="p-logo-file" class="visually-hidden" accept="image/png,image/jpeg,image/webp,image/svg+xml" aria-labelledby="p-logo-lbl" data-logo-input>
+                  <p class="hint">PNG, JPG, WebP or SVG. It shows at the top of every job you post, so specialists know who's hiring.</p>
+                </div>
+              </div>
+              <input type="hidden" name="_logo" data-logo-data>
+              <p class="field-error" data-logo-error></p>
+            </div>
+      <div class="field-row">
+        <div class="field" data-field>
+          <label for="p-business_type">Type of construction business</label>
+          <select id="p-business_type" name="business_type">
+            <option value="">Choose one</option>
+            <option>General contractor</option>
+            <option>Subcontractor or specialty trade (electrical, plumbing, HVAC, concrete…)</option>
+            <option>Residential builder or remodeler</option>
+            <option>Commercial builder</option>
+            <option>Engineering or design firm</option>
+            <option>Construction supplier or rental</option>
+            <option>Other construction business</option>
+          </select>
+        </div>
+        <div class="field" data-field>
+          <label for="p-location">Where your company is based</label>
+          <input type="text" id="p-location" name="location" maxlength="120" placeholder="City, country">
+        </div>
+      </div>
+      <div class="field" data-field>
+        <label for="p-description">Business description <span class="optional">(optional)</span></label>
+        <span class="hint" id="p-description-hint">What you build, where, and how big your crews are. Specialists read this before applying.</span>
+        <textarea id="p-description" name="description" maxlength="2000" aria-describedby="p-description-hint" style="min-height: 90px;"></textarea>
+      </div>
+      <div class="field-row">
+        <div class="field" data-field>
+          <label for="p-preferred_language">Email language</label>
+          <span class="hint">The language we email you in (receipts, balance notices).</span>
+          <select id="p-preferred_language" name="preferred_language">
+            <option value="en">English</option>
+            <option value="es" lang="es">Español</option>
+          </select>
+        </div>
+        <div class="field" data-field>
+          <label for="p-bridge_direction">The specialist you need</label>
+          <span class="hint">We use this to show you the right specialists first.</span>
+          <select id="p-bridge_direction" name="bridge_direction">
+            <option value="en_to_es">Someone who speaks Spanish with my customers</option>
+            <option value="es_to_en">Someone who speaks English with my customers</option>
+            <option value="both">A bilingual specialist for both</option>
+          </select>
+        </div>
+      </div>
+      <p class="field-error form-error" data-form-error role="alert"></p>
+      <button type="submit" class="btn btn-primary">Save company profile</button>
+    </form>
+  </template>
+
+  <dialog class="upgrade-dialog" data-upgrade-dialog aria-labelledby="upgrade-title">
+    <form method="dialog" class="upgrade-close-form"><button class="dialog-close" aria-label="Close">×</button></form>
+    <span class="eyebrow">Balance</span>
+    <h2 id="upgrade-title" data-upgrade-title>Add funds</h2>
+    <p class="muted" data-upgrade-message></p>
+    <div class="upgrade-options" data-upgrade-options></div>
+    <p class="small muted">Payments are handled by PayPal; your card and PayPal details never reach Puente VA. Funds don't expire. You're never charged more than your balance.</p>
+    <div class="upgrade-actions" data-upgrade-secondary></div>
+  </dialog>
+
+  <dialog class="upgrade-dialog sponsor-dialog" data-sponsor-dialog aria-labelledby="sponsor-title">
+    <form method="dialog" class="upgrade-close-form"><button class="dialog-close" aria-label="Close">×</button></form>
+    <span class="eyebrow">Sponsor a job</span>
+    <h2 id="sponsor-title" data-sponsor-title>Sponsor this job</h2>
+    <p class="muted">Sponsored jobs show first on Find jobs with a “Sponsored” label. You pay only when someone opens your job, and never more than your daily budget.</p>
+    <form class="sponsor-form" data-sponsor-form novalidate>
+      <div class="field-row">
+        <div class="field" data-field>
+          <label for="sp-cpc">Most you'll pay per click (US$)</label>
+          <span class="hint" data-sponsor-cpc-hint>Suggested: US$0.25. You often pay less: one cent above the next sponsored job.</span>
+          <input id="sp-cpc" name="max_cpc" type="number" min="0.10" max="20" step="0.01" inputmode="decimal" required>
+          <p class="field-error" aria-live="polite"></p>
+        </div>
+        <div class="field" data-field>
+          <label for="sp-budget">Daily budget (US$)</label>
+          <span class="hint">Sponsoring stops for the day once this is spent. Resets at 8:00 AM Philippine time.</span>
+          <input id="sp-budget" name="daily_budget" type="number" min="1" max="500" step="1" inputmode="decimal" required>
+          <p class="field-error" aria-live="polite"></p>
+        </div>
+      </div>
+      <p class="small muted" data-sponsor-estimate></p>
+      <p class="small muted">Not charged: your own clicks, bots, and the same person opening your job again within 24 hours.</p>
+      <div class="article-editor-actions">
+        <button type="submit" class="btn btn-primary" data-sponsor-save>Start sponsoring</button>
+        <button type="button" class="btn btn-secondary" data-sponsor-pause hidden>Pause</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/logo.js"></script>
+  <script src="js/roles.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dash-roles.js"></script>
+  <script src="js/hscroll.js"></script>
+  <script src="js/dash-howto.js"></script>
+  <script src="js/side-app.js"></script>
+<script src="js/paypal-logo.js" defer></script>
+  <script src="js/client-board.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' blob: https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <link rel="stylesheet" href="css/demo.css">
+  <script src="js/demo.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo: Log in — Puente VA</title>
+  <link rel="canonical" href="https://puenteva.com/login">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="img/app/icon.svg" type="image/svg+xml">
+  <script src="js/i18n-es.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/embed.js"></script>
+  <meta name="theme-color" content="#1f5c5a">
+  <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Puente VA">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <script src="js/assistant.js" defer></script>
+<link rel="stylesheet" href="css/auth-slide.css">
+<style>::view-transition-old(root){animation:.38s cubic-bezier(.22,.8,.2,1) both auth-out-right}::view-transition-new(root){animation:.38s cubic-bezier(.22,.8,.2,1) both auth-in-left}</style>
+</head>
+<body data-page="login">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Puente VA home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Puente VA
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="news.html">News</a></li>
+          <li><a href="roles.html">Roles</a></li>
+          <li class="nav-drop">
+            <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="nav-career-menu">Learning Resources</button>
+            <ul class="nav-drop-menu" id="nav-career-menu">
+              <li><a href="career.html?c=construction">Construction Basics</a></li>
+              <li><a href="career.html?c=design">Graphic Designing</a></li>
+              <li><a href="career.html?c=spanish">Spanish Learning</a></li>
+              <li><a href="library.html">VA Library</a></li>
+            </ul>
+          </li>
+          <li class="nav-drop">
+            <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="nav-free-menu">Free Tools</button>
+            <ul class="nav-drop-menu" id="nav-free-menu">
+              <li><a href="toolkit.html#career/resume">Resume Builder</a></li>
+              <li><a href="toolkit.html#invoices">Invoice Generator</a></li>
+              <li><a href="toolkit.html#expenses">Expenses Calculator</a></li>
+            </ul>
+          </li>
+          <li class="nav-btn nav-btn-dark"><a href="signup.html?as=employer&amp;next=hire.html">Post a job</a></li>
+          <li class="nav-btn nav-btn-alt"><a href="jobs.html">Find jobs</a></li>
+          <li class="nav-text"><a href="login.html" data-account-link>Log in</a></li>
+          <li class="nav-text"><a href="signup.html" data-signup-link>Sign up</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="auth-main">
+    <div class="wrap auth-wrap">
+      <div data-password-wrap hidden>
+        <div class="login-hero"><span class="brand-mark login-mark" aria-hidden="true"></span><h2 class="login-welcome">Welcome back</h2><p class="login-tagline">Log in. Get your construction work moving.</p></div>
+        <section class="card auth-card pva-inline pva-login-card" data-password-auth aria-labelledby="pva-page-title"></section>
+        <div data-login-after></div>
+      </div>
+
+      <section class="card auth-card" data-set-password hidden aria-labelledby="setpw-title">
+        <span class="eyebrow">Almost done</span>
+        <h1 id="setpw-title" class="auth-title">Set a new password</h1>
+        <p class="muted">You're signed in. Choose a new password for next time.</p>
+        <form data-set-password-form novalidate>
+          <div class="field" data-field>
+            <label for="new-password">New password</label>
+            <input type="password" id="new-password" name="password" required minlength="8" maxlength="128" autocomplete="new-password">
+            <span class="hint">At least 8 characters.</span>
+            <p class="field-error" data-error></p>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Save new password</button>
+        </form>
+        <p class="small auth-alt"><a href="dashboard.html" data-skip-password>Skip for now</a></p>
+      </section>
+
+      <section class="card auth-card" data-code-auth hidden aria-labelledby="auth-title">
+        <span class="eyebrow" data-auth-eyebrow>Clients</span>
+        <h1 id="auth-title" class="auth-title">Client login</h1>
+        <p class="muted" data-step-email-intro>Enter the work email you registered with. We'll send you a 6-digit code: no password needed.</p>
+
+        <div class="notice" data-pending-notice hidden>
+          <svg class="notice-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <p>Sign in to save the job post you just prepared. It's kept on this device until you do.</p>
+        </div>
+
+        <form data-auth-email novalidate>
+          <div class="field" data-field>
+            <label for="auth-email">Work email</label>
+            <input type="email" id="auth-email" name="email" required autocomplete="email" inputmode="email">
+            <p class="field-error" data-error></p>
+          </div>
+          <div class="turnstile-box" data-turnstile></div>
+          <button type="submit" class="btn btn-primary btn-block">Email me a code</button>
+        </form>
+        <p class="auth-register" data-register-link>Not registered yet? <a href="register.html">Create an employer profile</a></p>
+
+        <form data-auth-code novalidate hidden>
+          <p data-code-sent></p>
+          <div class="notice dev-code" data-dev-code hidden>
+            <p><strong>Local development:</strong> sign-in emails aren't connected, so your code is <strong data-dev-code-value></strong>.</p>
+          </div>
+          <div class="field" data-field>
+            <label for="auth-code">6-digit code</label>
+            <input type="text" id="auth-code" name="code" required inputmode="numeric" autocomplete="one-time-code" maxlength="7" pattern="[0-9 ]*" class="code-input">
+            <p class="field-error" data-error></p>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+          <p class="small auth-alt"><button type="button" class="link-button" data-change-email>Use a different email</button> · <button type="button" class="link-button" data-resend>Send a new code</button></p>
+        </form>
+      </section>
+      <p class="small muted center auth-foot" data-auth-foot>Bilingual construction specialist? <a href="login.html?role=worker">Sign in to your profile</a> or <a href="apply.html">create one</a>.</p>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth-ui.js?v=20261222b"></script>
+  <script src="js/main.js"></script>
+  <script src="js/app.js"></script>
+<script src="js/paypal-logo.js" defer></script>
+</body>
+</html>

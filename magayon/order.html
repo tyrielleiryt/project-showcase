@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="demo/bar.css">
+  <meta charset="UTF-8" />
+  <title>Demo: MAGAYON POS</title>
+    <meta name="viewport"
+        content="width=device-width,
+                 initial-scale=1.0,
+                 maximum-scale=1.0,
+                 user-scalable=no,
+                 interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#1f1f1f">
+
+  <link rel="stylesheet" href="order.css" />
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="top-bar-row top-bar-row-main">
+      <div class="pos-title">POS</div>
+      <span id="netStatus" class="net online">ONLINE</span>
+
+      <div class="menu-dropdown">
+        <button id="posMenuBtn" class="top-btn" aria-haspopup="true" aria-expanded="false">
+          <i data-icon="more-horizontal"></i> Menu
+        </button>
+
+        <div id="posMenuPanel" class="menu-panel hidden">
+          <button id="syncBtn" class="menu-item">
+            <i data-icon="refresh-cw"></i> Sync
+            <span id="syncCount" class="sync-count-badge hidden">0</span>
+          </button>
+          <button id="clockInOutBtn" class="menu-item"><i data-icon="clock"></i> Clock In/Out</button>
+
+          <div class="menu-divider"></div>
+
+          <button id="stocksBtn" class="menu-item"><i data-icon="clipboard-list"></i> Stocks List</button>
+          <button id="salesBtn" class="menu-item"><i data-icon="receipt"></i> Sales Report</button>
+
+          <div class="menu-divider"></div>
+
+          <button id="pettyCashBtn" class="menu-item"><i data-icon="banknote"></i> Petty Cash Fund / Expenses</button>
+          <button id="addInventoryBtn" class="menu-item"><i data-icon="plus"></i> Add Inventory</button>
+        </div>
+      </div>
+
+      <button
+        id="posChatToggle"
+        class="top-btn chat-toggle"
+        aria-label="Open support chat"
+      >
+        <i data-icon="message-circle"></i> Chat
+        <span id="chatUnreadBadge" class="chat-badge hidden">1</span>
+      </button>
+
+      <button id="logoutBtn" class="top-btn top-btn-danger" aria-label="Log out">
+        <i data-icon="log-out"></i> Logout
+      </button>
+
+      <div class="cashier-info">
+        <span><b>Cashier:</b> <span id="cashierName"></span></span>
+        <span><b>Position:</b> <span id="cashierPosition"></span></span>
+        <span><b>Location:</b> <span id="cashierLocation"></span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pos-container">
+
+<main class="products-panel">
+
+  <div class="products-top-bar">
+
+    <div class="categories-top" id="categoryList">
+      </div>
+
+    <div class="search-box">
+      <input
+  type="text"
+  id="searchInput"
+  placeholder="Search products"
+  aria-label="Search products"
+  autocomplete="off"
+/>
+    </div>
+
+  </div>
+
+  <div id="productGrid" class="product-grid">
+    </div>
+
+</main>
+
+    <aside class="cart-panel" id="cartPanel">
+  <button type="button" class="cart-peek-bar" id="cartPeekBar">
+    <span id="cartPeekText">0 items · ₱0.00</span>
+    <span class="cart-peek-arrow" aria-hidden="true">▲</span>
+  </button>
+
+  <div class="cart-table-wrapper">
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Product</th>
+          <th>Qty</th>
+          <th>Price</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+
+      <tbody id="orderTable">
+        </tbody>
+    </table>
+  </div>
+
+  <div class="cart-summary">
+    <div class="total-line">
+      <span>SUM TOTAL:</span>
+      <span>₱<span id="sumTotal">0.00</span></span>
+    </div>
+  </div>
+
+  <div class="cart-actions">
+    <button id="clearOrderBtn" class="btn-clear">Clear</button>
+    <button class="btn-checkout checkout">Checkout</button>
+    <button class="btn-print">Print</button>
+  </div>
+</aside>
+
+  </div>
+
+  <div id="globalLoader" class="loader hidden">
+  <div class="spinner"></div>
+  <div class="loader-text">Loading data…</div>
+</div>
+
+<div id="logoutConfirmOverlay" class="logout-confirm-overlay hidden">
+  <div class="logout-confirm-box">
+    <div class="logout-confirm-icon"><i data-icon="log-out" data-icon-size="22"></i></div>
+    <h3 class="logout-confirm-title">Log Out?</h3>
+    <p class="logout-confirm-text">You'll need to sign in again to access the POS.</p>
+    <div class="logout-confirm-actions">
+      <button type="button" id="logoutConfirmCancel" class="logout-confirm-btn logout-confirm-btn-cancel">Cancel</button>
+      <button type="button" id="logoutConfirmOk" class="logout-confirm-btn logout-confirm-btn-danger">Log Out</button>
+    </div>
+  </div>
+</div>
+
+
+<div id="paymentModal" class="modal hidden">
+  <div class="modal-content payment-ui">
+
+    <div class="modal-body">
+
+      <div class="payment-layout">
+
+        <div class="payment-left">
+          <div class="payment-header">
+            <h2>Payment</h2>
+            <span class="payment-method-badge" id="methodBadge">CASH</span>
+          </div>
+
+          <div class="payment-summary">
+            <div class="summary-row total">
+              <span>Total</span>
+              <strong id="payTotal">₱0.00</strong>
+            </div>
+            <div class="summary-row paid">
+              <span>Paid</span>
+              <strong id="paidDisplay">₱0.00</strong>
+            </div>
+            <div class="summary-row change">
+              <span>Change</span>
+              <strong id="changeAmount">₱0.00</strong>
+            </div>
+          </div>
+
+          <select id="paymentMethod" class="payment-method">
+            <option value="CASH">Cash</option>
+            <option value="GCASH">GCash</option>
+          </select>
+
+          <div id="gcashRefRow" class="gcash-row hidden">
+            <input type="text" id="gcashRef" placeholder="GCash Reference (optional)">
+          </div>
+
+          <div id="gcashQrRow" class="gcash-qr-row hidden">
+            <img src="images/sample-qr.svg" alt="GCash QR Code" class="gcash-qr-img">
+            <p class="gcash-qr-hint">Have the customer scan to pay via GCash</p>
+          </div>
+        </div>
+
+        <div class="payment-right">
+          <div class="keypad">
+            <button onclick="keypadInput('7')">7</button>
+            <button onclick="keypadInput('8')">8</button>
+            <button onclick="keypadInput('9')">9</button>
+
+            <button onclick="keypadInput('4')">4</button>
+            <button onclick="keypadInput('5')">5</button>
+            <button onclick="keypadInput('6')">6</button>
+
+            <button onclick="keypadInput('1')">1</button>
+            <button onclick="keypadInput('2')">2</button>
+            <button onclick="keypadInput('3')">3</button>
+
+            <button class="key-wide" onclick="keypadInput('0')">0</button>
+            <button onclick="keypadInput('.')">.</button>
+            <button class="key-back" onclick="keypadBackspace()">⌫</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closePaymentModal()">Cancel</button>
+      <button id="confirmPaymentBtn" class="btn-confirm" onclick="confirmPayment()">
+        Confirm
+      </button>
+    </div>
+
+  </div>
+</div>
+
+   <div id="salesModal" class="modal hidden">
+    <div class="modal-content sales-modal pos-report-modal">
+      <div class="pos-modal-header">
+        <h2><i data-icon="receipt"></i> Today's Sales</h2>
+        <button type="button" class="modal-close-x" onclick="closeSales()"><i data-icon="x"></i></button>
+      </div>
+
+          <div class="sales-table-wrapper">
+
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Reference</th>
+            <th>Qty</th>
+            <th>Cashier</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="salesBody"></tbody>
+      </table>
+      </div>
+
+      <div class="pos-modal-footer pos-modal-footer-split">
+        <div class="total">
+          <div>Gross Sales: ₱<span id="sumGross">0.00</span></div>
+          <div class="payment-breakdown">
+            <span class="payment-breakdown-item"><i data-icon="banknote"></i> Cash: ₱<span id="sumCash">0.00</span></span>
+            <span class="payment-breakdown-item"><i data-icon="smartphone"></i> GCash: ₱<span id="sumGcash">0.00</span></span>
+          </div>
+        </div>
+        <button class="pos-modal-close-btn" onclick="closeSales()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="stocksModal" class="modal hidden">
+  <div class="modal-content pos-report-modal">
+    <div class="pos-modal-header">
+      <h2><i data-icon="clipboard-list"></i> Today's Inventory</h2>
+      <button type="button" class="modal-close-x" onclick="closeStocks()"><i data-icon="x"></i></button>
+    </div>
+
+    <div class="sales-table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Added</th>
+            <th>Remaining</th>
+          </tr>
+        </thead>
+        <tbody id="stocksTable">
+          </tbody>
+      </table>
+    </div>
+
+    <div class="pos-modal-footer">
+      <button class="pos-modal-close-btn" onclick="closeStocks()">Close</button>
+    </div>
+  </div>
+</div>
+
+  <div id="pettyCashModal" class="modal hidden">
+  <div class="modal-content pos-report-modal">
+    <div class="pos-modal-header">
+      <h2><i data-icon="banknote"></i> Petty Cash Fund / Expenses</h2>
+      <button type="button" class="modal-close-x" onclick="closePettyCash()"><i data-icon="x"></i></button>
+    </div>
+
+    <div id="pettyCashContent">
+      </div>
+
+    <div class="pos-modal-footer">
+      <button class="pos-modal-close-btn" onclick="closePettyCash()">Close</button>
+    </div>
+  </div>
+</div>
+
+  <div id="addInventoryModal" class="modal hidden">
+  <div class="modal-content pos-report-modal">
+    <div class="pos-modal-header">
+      <h2><i data-icon="plus"></i> Add Inventory</h2>
+      <button type="button" class="modal-close-x" onclick="closeAddInventory()"><i data-icon="x"></i></button>
+    </div>
+
+    <div class="sales-table-wrapper" id="addInventoryList">
+      </div>
+
+    <div id="addInventorySaveError" class="inv-save-error hidden"></div>
+
+    <div class="pos-modal-footer pos-modal-footer-split">
+      <button class="pos-modal-close-btn" onclick="closeAddInventory()">Cancel</button>
+      <button id="addInventorySaveBtn" class="pos-modal-save-btn" onclick="saveAddInventory()">
+        <i data-icon="save"></i> Save
+      </button>
+    </div>
+  </div>
+</div>
+
+  <div id="clockInModal" class="modal hidden">
+  <div class="modal-content">
+    <h2><i data-icon="clock"></i> Staff Clock In/Out</h2>
+    <p class="muted" style="margin:-8px 0 14px;font-size:13px">
+      Tap a name, then confirm with fingerprint/Face ID on this tablet.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Staff</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="clockInTable">
+        </tbody>
+    </table>
+
+    <button onclick="closeClockIn()">Close</button>
+  </div>
+</div>
+
+<div id="inventoryToast"></div>
+
+<div id="chatBox" class="hidden pos-chat-box">
+  <div class="chat-header">Admin Chat</div>
+  <div id="chatMessages" class="chat-messages"></div>
+
+  <div class="chat-input">
+    <input id="chatInput" placeholder="Type a message…" />
+    <button id="sendChatBtn">Send</button>
+  </div>
+</div>
+
+  <script type="module" src="order.js"></script>
+<script type="module" src="demo/bar.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="An hourglass next to a project timeline">
+<rect width="800" height="450" fill="#a24e2c"/>
+<circle cx="700" cy="70" r="150" fill="#b8643f"/><circle cx="60" cy="420" r="170" fill="#b8643f"/>
+<g fill="#ffffff" opacity="0.18"><circle cx="120" cy="90" r="5"/><circle cx="150" cy="120" r="3"/><circle cx="660" cy="380" r="5"/><circle cx="700" cy="350" r="3"/></g>
+<g transform="translate(240 225)"><rect x="-70" y="-120" width="140" height="18" rx="6" fill="#f6ead8"/><rect x="-70" y="102" width="140" height="18" rx="6" fill="#f6ead8"/><path d="M-56 -102 H56 Q56 -30 8 0 Q56 30 56 102 H-56 Q-56 30 -8 0 Q-56 -30 -56 -102 Z" fill="#ffffff" opacity="0.9"/><path d="M-36 -70 H36 Q30 -30 0 -10 Q-30 -30 -36 -70 Z M-46 96 Q-30 50 0 44 Q30 50 46 96 Z" fill="#f2b632"/></g><rect x="380" y="120" width="320" height="210" rx="14" fill="#ffffff"/><rect x="400" y="148" width="120" height="26" rx="13" fill="#1d5c5a"/><rect x="480" y="192" width="140" height="26" rx="13" fill="#b8532e"/><rect x="570" y="236" width="110" height="26" rx="13" fill="#f2b632"/><rect x="640" y="280" width="40" height="26" rx="13" fill="#2f9e6e"/><path d="M660 140 V312" stroke="#b8532e" stroke-width="3" stroke-dasharray="6 6"/>
+</svg>

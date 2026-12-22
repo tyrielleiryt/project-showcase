@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' blob: https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <link rel="stylesheet" href="css/demo.css">
+  <script src="js/demo.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo: Job Agent — Puente VA</title>
+  <link rel="canonical" href="https://puenteva.com/agent">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/agent.css">
+  <link rel="icon" href="img/app/icon.svg" type="image/svg+xml">
+  <script src="js/i18n-es.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/embed.js"></script>
+  <meta name="theme-color" content="#1f5c5a">
+  <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Puente VA">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <script src="js/assistant.js" defer></script>
+  <script src="js/visitor.js" defer></script>
+</head>
+<body data-page="agent">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Puente VA home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Puente VA
+      </a>
+      <nav class="app-nav" aria-label="Account">
+        <a class="app-nav-link" href="profile.html">My profile</a>
+        <a class="app-nav-link" href="jobs.html">Find jobs</a>
+        <a class="app-nav-link" href="agent.html" aria-current="page">Job Agent</a>
+        <a class="app-nav-link" href="messages.html">Messages <span class="nav-badge" data-unread hidden></span></a>
+        <a class="app-nav-link" href="toolkit.html">Toolkit</a>
+        <button type="button" class="btn-link" data-logout>Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="app-main">
+    <div class="wrap ag">
+      <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+      <div class="ag-hero">
+        <div>
+          <p class="ag-kicker">Job Agent · beta</p>
+          <h1 data-ag-hello>Your job hunt, done with you</h1>
+          <p class="muted">Five helpers work together: the <b>Coach</b> plans your day, the <b>Scout</b> finds jobs that fit, the <b>Application</b> helper checks the fit and writes your note, the <b>Proposal</b> helper builds a deck for a client, and your <b>Tracker</b> keeps the follow-ups. Nothing is ever sent for you: you read, edit and send.</p>
+        </div>
+        <div class="ag-meter" data-ag-ai></div>
+      </div>
+
+      <p class="ag-loading" data-ag-loading>Getting your plan ready…</p>
+      <p class="ag-error" data-ag-error hidden></p>
+
+      <div class="ag-grid" data-ag-body hidden>
+        <section class="card ag-card ag-plan">
+          <h2><span class="ag-ic">1</span> Coach · today's plan</h2>
+          <ol class="ag-list" data-ag-plan></ol>
+          <p class="small muted" data-ag-apps></p>
+        </section>
+
+        <section class="card ag-card">
+          <h2><span class="ag-ic">✓</span> Profile readiness <span class="ag-score" data-ag-ready-score></span></h2>
+          <ul class="ag-check" data-ag-ready></ul>
+        </section>
+
+        <section class="card ag-card ag-wide">
+          <h2><span class="ag-ic">2</span> Scout · best Puente VA jobs for you</h2>
+          <div class="ag-jobs" data-ag-jobs></div>
+        </section>
+
+        <section class="card ag-card ag-wide">
+          <h2><span class="ag-ic">2</span> Scout · outside jobs that fit</h2>
+          <p class="small muted">From Himalayas, Remotive and Remote OK. You apply on their site.</p>
+          <div class="ag-jobs" data-ag-outside></div>
+        </section>
+
+        <section class="card ag-card ag-wide">
+          <h2><span class="ag-ic">3</span> Check any job</h2>
+          <p class="small muted">Paste a job post from anywhere (OnlineJobs.ph, LinkedIn, Facebook). The agent checks the fit and writes your note.</p>
+          <label class="ag-label">Job title <input class="ag-in" data-ag-ext-title maxlength="120" placeholder="e.g. Bilingual Estimating Assistant"></label>
+          <label class="ag-label">Company (optional) <input class="ag-in" data-ag-ext-company maxlength="80"></label>
+          <label class="ag-label">Job post <textarea class="ag-in" data-ag-ext-text rows="6" maxlength="4000" placeholder="Paste the full post here"></textarea></label>
+          <div class="ag-actions">
+            <button type="button" class="btn btn-primary" data-ag-ext-eval>Check fit and write my note</button>
+            <button type="button" class="btn btn-secondary" data-ag-ext-prop>Make a proposal deck</button>
+            <label class="small ag-lang">Write in <select data-ag-lang><option value="en">English</option><option value="es">Spanish</option></select></label>
+          </div>
+        </section>
+
+        <section class="card ag-card ag-wide" data-ag-result hidden aria-live="polite"></section>
+      </div>
+    </div>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/roles.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/agent.js"></script>
+</body>
+</html>

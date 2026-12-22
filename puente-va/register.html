@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' blob: https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <link rel="stylesheet" href="css/demo.css">
+  <script src="js/demo.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo: Create your employer profile — Puente VA</title>
+  <link rel="canonical" href="https://puenteva.com/register">
+  <meta name="description" content="Register your construction company on Puente VA to post jobs for bilingual Spanish–English construction specialists. Free to set up.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="img/app/icon.svg" type="image/svg+xml">
+  <script src="js/i18n-es.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/embed.js"></script>
+  <meta name="theme-color" content="#1f5c5a">
+  <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Puente VA">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <script src="js/assistant.js" defer></script>
+</head>
+<body data-page="register">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Puente VA home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Puente VA
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="news.html">News</a></li>
+          <li><a href="roles.html">Roles</a></li>
+          <li class="nav-drop">
+            <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="nav-career-menu">Learning Resources</button>
+            <ul class="nav-drop-menu" id="nav-career-menu">
+              <li><a href="career.html?c=construction">Construction Basics</a></li>
+              <li><a href="career.html?c=design">Graphic Designing</a></li>
+              <li><a href="career.html?c=spanish">Spanish Learning</a></li>
+              <li><a href="library.html">VA Library</a></li>
+            </ul>
+          </li>
+          <li class="nav-drop">
+            <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="nav-free-menu">Free Tools</button>
+            <ul class="nav-drop-menu" id="nav-free-menu">
+              <li><a href="toolkit.html#career/resume">Resume Builder</a></li>
+              <li><a href="toolkit.html#invoices">Invoice Generator</a></li>
+              <li><a href="toolkit.html#expenses">Expenses Calculator</a></li>
+            </ul>
+          </li>
+          <li class="nav-btn nav-btn-dark"><a href="signup.html?as=employer&amp;next=hire.html">Post a job</a></li>
+          <li class="nav-btn nav-btn-alt"><a href="jobs.html">Find jobs</a></li>
+          <li class="nav-text"><a href="login.html" data-account-link>Log in</a></li>
+          <li class="nav-text"><a href="signup.html" data-signup-link>Sign up</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+    <main id="main">
+    <section class="form-hero">
+      <div class="wrap">
+        <span class="eyebrow">For contractors &amp; builders</span>
+        <h1>Create your employer profile</h1>
+        <p>Register your company once, then post jobs for bilingual Spanish–English construction specialists. Free to set up, no card needed. You start on the Free plan.</p>
+        <ol class="reg-steps" aria-label="Registration steps">
+          <li data-reg-step="1">Create your account</li>
+          <li data-reg-step="2">Company profile</li>
+          <li data-reg-step="3">Post your first job</li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="wrap reg-wrap">
+      <p class="app-loading muted" data-loading>Loading…</p>
+      <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+
+      <div class="auth-wrap" data-reg-auth hidden>
+        <section class="card auth-card pva-inline" data-reg-signup aria-label="Create your account"></section>
+      </div>
+
+      <div data-reg-profile hidden>
+        <form data-form="employerProfile" novalidate>
+          <input type="hidden" name="ui_lang" value="en" data-ui-lang>
+          <div class="error-summary" data-error-summary tabindex="-1" hidden role="alert">
+            <h2>Please check the following:</h2>
+            <ul></ul>
+          </div>
+
+          <fieldset class="form-section" id="step-company" data-progress-label="Company and contact">
+            <legend><span class="step-num">1</span>Your company and contact details</legend>
+            <p class="section-intro">Specialists see your company name, type, size and location on your job posts. Your name, phone and email stay private.</p>
+            <p class="small cho-reg-link">Is your company already on Puente VA? <a href="https://puenteva.com/company-claim">Ask to take it over</a></p>
+            <div class="field-row">
+              <div class="field" data-field>
+                <label for="business_name">Company name<span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="business_name" name="business_name" required autocomplete="organization">
+                <p class="field-error"></p>
+              </div>
+              <div class="field" data-field>
+                <label for="website">Website or social page <span class="optional">(optional)</span></label>
+                <input type="url" id="website" name="website" inputmode="url" placeholder="example.com">
+                <p class="field-error"></p>
+              </div>
+            </div>
+            <div class="field logo-field" data-field data-logo-field data-required>
+              <span class="label" id="reg-logo-lbl">Company logo<span class="req" aria-hidden="true">*</span></span>
+              <div class="logo-pick">
+                <div class="logo-pick-preview" data-logo-preview aria-hidden="true"></div>
+                <div class="logo-pick-side">
+                  <label class="btn btn-secondary btn-sm logo-pick-btn" for="reg-logo-file" tabindex="0">Upload logo</label>
+                  <input type="file" id="reg-logo-file" class="visually-hidden" accept="image/png,image/jpeg,image/webp,image/svg+xml" aria-labelledby="reg-logo-lbl" data-logo-input>
+                  <p class="hint">PNG, JPG, WebP or SVG. It shows at the top of every job you post, so specialists know who's hiring.</p>
+                </div>
+              </div>
+              <input type="hidden" name="_logo" data-logo-data>
+              <p class="field-error" data-logo-error></p>
+            </div>
+            <div class="field-row">
+              <div class="field" data-field>
+                <label for="industry">Type of construction business<span class="req" aria-hidden="true">*</span></label>
+                <select id="industry" name="industry" required>
+                  <option value="">Choose one</option>
+                  <option>General contractor</option>
+                  <option>Subcontractor or specialty trade (electrical, plumbing, HVAC, concrete…)</option>
+                  <option>Residential builder or remodeler</option>
+                  <option>Commercial builder</option>
+                  <option>Engineering or design firm</option>
+                  <option>Construction supplier or rental</option>
+                  <option>Other construction business</option>
+                </select>
+                <p class="field-error"></p>
+              </div>
+              <div class="field" data-field>
+                <label for="company_size">Company size<span class="req" aria-hidden="true">*</span></label>
+                <select id="company_size" name="company_size" required>
+                  <option value="">Choose one</option>
+                  <option>Just me</option>
+                  <option>2–10 people</option>
+                  <option>11–50 people</option>
+                  <option>More than 50 people</option>
+                </select>
+                <p class="field-error"></p>
+              </div>
+            </div>
+            <div class="field" data-field>
+              <label for="description">About your company <span class="optional">(optional)</span></label>
+              <textarea id="description" name="description" maxlength="2000" placeholder="What you build, where, and what your office is like to work with."></textarea>
+              <p class="field-error"></p>
+            </div>
+            <div class="field" data-field>
+              <label for="business_location">Where your company is based<span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="business_location" name="business_location" required placeholder="City, country" autocomplete="country-name">
+              <p class="field-error"></p>
+            </div>
+            <div class="field-row">
+              <div class="field" data-field>
+                <label for="contact_name">Your name<span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="contact_name" name="contact_name" required autocomplete="name">
+                <p class="field-error"></p>
+              </div>
+              <div class="field" data-field>
+                <label for="contact_role">Your role <span class="optional">(optional)</span></label>
+                <input type="text" id="contact_role" name="contact_role" placeholder="Owner, project manager, estimator…" autocomplete="organization-title">
+                <p class="field-error"></p>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <span class="group-label">Account email</span>
+                <p class="reg-email" data-reg-email></p>
+              </div>
+              <div class="field" data-field>
+                <label for="phone">Phone or WhatsApp <span class="optional">(optional)</span></label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+34 600 000 000">
+                <p class="field-error"></p>
+              </div>
+            </div>
+            <div class="field" data-field data-required data-error="Choose the language you'd like us to use.">
+              <span class="group-label" id="reply_language-label">Which language should we use with you?<span class="req" aria-hidden="true">*</span></span>
+              <div class="choice-group cols-3" role="radiogroup" aria-labelledby="reply_language-label">
+                <label class="choice"><input type="radio" id="reply_language" name="reply_language" value="Spanish"> Español</label>
+                <label class="choice"><input type="radio" name="reply_language" value="English"> English</label>
+                <label class="choice"><input type="radio" name="reply_language" value="Either"> Either is fine</label>
+              </div>
+              <p class="field-error"></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section" id="step-markets" data-progress-label="Markets and languages">
+            <legend><span class="step-num">2</span>Where you build and who your hire talks to</legend>
+            <p class="section-intro">This tells candidates where your projects are and which way the communication goes: office to crews, crews to clients, or both.</p>
+            <div class="field" data-field data-required data-error="Choose at least one market." data-summary-label="Project markets">
+              <span class="group-label" id="target_markets-label">Where are your projects and clients?<span class="req" aria-hidden="true">*</span></span>
+              <div class="choice-group cols-2" role="group" aria-labelledby="target_markets-label">
+                <label class="choice"><input type="checkbox" id="target_markets" name="target_markets" value="United States"> United States</label>
+                <label class="choice"><input type="checkbox" name="target_markets" value="Spain"> Spain</label>
+                <label class="choice"><input type="checkbox" name="target_markets" value="Mexico"> Mexico</label>
+                <label class="choice"><input type="checkbox" name="target_markets" value="Other Latin America"> Other Latin America</label>
+                <label class="choice"><input type="checkbox" name="target_markets" value="Canada"> Canada</label>
+                <label class="choice"><input type="checkbox" name="target_markets" value="Other"> Somewhere else</label>
+              </div>
+              <p class="field-error"></p>
+            </div>
+            <div class="field" data-field data-required data-error="Choose your team's main working language.">
+              <span class="group-label" id="business_language-label">Your office's main working language<span class="req" aria-hidden="true">*</span></span>
+              <div class="choice-group cols-3" role="radiogroup" aria-labelledby="business_language-label">
+                <label class="choice"><input type="radio" id="business_language" name="business_language" value="Spanish"> Spanish</label>
+                <label class="choice"><input type="radio" name="business_language" value="English"> English</label>
+                <label class="choice"><input type="radio" name="business_language" value="Both"> Both</label>
+              </div>
+              <p class="field-error"></p>
+            </div>
+            <div class="field" data-field data-required data-error="Choose who your hire will communicate with.">
+              <span class="group-label" id="customer_language-label">Clients, crews and subs your hire will communicate with<span class="req" aria-hidden="true">*</span></span>
+              <div class="choice-group cols-3" role="radiogroup" aria-labelledby="customer_language-label">
+                <label class="choice"><input type="radio" id="customer_language" name="customer_language" value="English-speaking"> English-speaking</label>
+                <label class="choice"><input type="radio" name="customer_language" value="Spanish-speaking"> Spanish-speaking</label>
+                <label class="choice"><input type="radio" name="customer_language" value="Both"> Both</label>
+              </div>
+              <p class="field-error"></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section" id="step-confirm" data-progress-label="Confirmation">
+            <legend class="visually-hidden">Confirmation</legend>
+            <div class="field" data-field data-required data-error="Please confirm to continue.">
+              <span class="group-label visually-hidden" id="consent-label">Confirmation</span>
+              <div class="choice-group" role="group" aria-labelledby="consent-label">
+                <label class="choice"><input type="checkbox" id="consent" name="consent" value="yes"><span>I understand Puente VA is a <strong>job platform, not an agency</strong>. Anyone I hire works with me directly: I agree on their pay and terms, pay them and manage their work myself, and Puente VA isn't part of that agreement.</span></label>
+              </div>
+              <p class="field-error"></p>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Create my employer profile</button>
+              <p class="small muted">Next, you'll post your first job. Nothing is published or charged until you choose.</p>
+            </div>
+            <div class="submit-error" data-submit-error tabindex="-1" role="alert" hidden>
+              Something went wrong and your profile wasn't saved. Please try again in a moment.
+            </div>
+          </fieldset>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="home-footer">
+    <div class="wrap">
+      <ul class="home-footer-links">
+        <li><a href="https://www.facebook.com/groups/1204661668735662" target="_blank" rel="noopener">Join our Facebook group</a></li>
+        <li><a href="construction-spanish.html">Construction Spanish glossary</a></li>
+        <li><a href="construction-spanish-phrases.html">Construction Spanish phrases</a></li>
+        <li><a href="hire-bilingual-assistant-construction.html">Hire a bilingual assistant</a></li>
+        <li><a href="construction-estimator-virtual-assistant-cost.html">Estimating assistant cost</a></li>
+        <li><a href="hispanic-construction-workforce-statistics.html">Hispanic construction workforce stats</a></li>
+        <li><a href="construction-calculators.html">Construction calculators</a></li>
+        <li><a href="construction-planner.html">Schedule planner</a></li>
+        <li><a href="resume-ats-checker.html">Resume ATS checker</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="login.html">Client login</a></li>
+      </ul>
+      <ul class="home-footer-links home-footer-legal">
+        <li>© <span id="year">2026</span> Puente VA</li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth-ui.js?v=20261222b"></script>
+  <script src="js/logo.js"></script>
+  <script src="js/app.js"></script>
+<script src="js/paypal-logo.js" defer></script>
+</body>
+</html>

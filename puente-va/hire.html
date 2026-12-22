@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' blob: https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <link rel="stylesheet" href="css/demo.css">
+  <script src="js/demo.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo: Post a job — Puente VA</title>
+  <link rel="canonical" href="https://puenteva.com/hire">
+  <meta name="description" content="Post a job for a bilingual Spanish–English specialist in construction, design or advertising. You hire and pay directly; Puente VA charges no commissions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="img/app/icon.svg" type="image/svg+xml">
+  <script src="js/i18n-es.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/embed.js"></script>
+  <meta name="theme-color" content="#1f5c5a">
+  <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Puente VA">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <script src="js/assistant.js" defer></script>
+</head>
+<body class="hire-form-first">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Puente VA home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Puente VA
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="news.html">News</a></li>
+          <li><a href="roles.html">Roles</a></li>
+          <li class="nav-drop">
+            <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="nav-career-menu">Learning Resources</button>
+            <ul class="nav-drop-menu" id="nav-career-menu">
+              <li><a href="career.html?c=construction">Construction Basics</a></li>
+              <li><a href="career.html?c=design">Graphic Designing</a></li>
+              <li><a href="career.html?c=spanish">Spanish Learning</a></li>
+              <li><a href="library.html">VA Library</a></li>
+            </ul>
+          </li>
+          <li class="nav-drop">
+            <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="nav-free-menu">Free Tools</button>
+            <ul class="nav-drop-menu" id="nav-free-menu">
+              <li><a href="toolkit.html#career/resume">Resume Builder</a></li>
+              <li><a href="toolkit.html#invoices">Invoice Generator</a></li>
+              <li><a href="toolkit.html#expenses">Expenses Calculator</a></li>
+            </ul>
+          </li>
+          <li class="nav-btn nav-btn-dark"><a href="signup.html?as=employer&amp;next=hire.html">Post a job</a></li>
+          <li class="nav-btn nav-btn-alt"><a href="jobs.html">Find jobs</a></li>
+          <li class="nav-text"><a href="login.html" data-account-link>Log in</a></li>
+          <li class="nav-text"><a href="signup.html" data-signup-link>Sign up</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="form-hero" data-form-intro>
+      <div class="wrap">
+        <span class="eyebrow">For construction, design &amp; advertising teams</span>
+        <h1>Post a job</h1>
+        <p>Choose a category, the skills you need, the type of work and the pay. Bilingual specialists in the Philippines see your post on the job board and apply with their profile. Your preview builds as you type.</p>
+      </div>
+    </section>
+
+    <div class="wrap form-layout">
+      <div>
+        <div class="notice notice-ok" data-welcome-notice hidden>
+          <svg class="notice-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <p><strong>Your employer profile is ready.</strong> Now post your first job.</p>
+        </div>
+
+        <div class="notice" data-preview-notice hidden>
+          <svg class="notice-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <p><strong>Preview:</strong> the platform isn't live yet, so answers you enter here won't be sent to us or published.</p>
+        </div>
+
+        <form data-form="clientInquiry" novalidate>
+          <div class="error-summary" data-error-summary tabindex="-1" hidden role="alert">
+            <h2>Please check the following:</h2>
+            <ul></ul>
+          </div>
+
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="_gotcha">Leave this empty</label>
+            <input type="text" id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+          </div>
+
+          <input type="hidden" name="_business_name" data-from-profile="company_name">
+          <input type="hidden" name="_business_location" data-from-profile="location">
+          <input type="hidden" name="_profile_markets" data-from-profile="target_markets">
+          <input type="hidden" name="_business_language" data-from-profile="business_language">
+          <input type="hidden" name="_customer_language" data-from-profile="customer_language">
+
+          <fieldset class="form-section" id="step-job" data-progress-label="Job post">
+            <legend><span class="step-num">1</span>The job post</legend>
+            <div class="field" data-field>
+              <label for="job_title">Job title<span class="req" aria-hidden="true">*</span></label>
+              <span class="hint" id="job_title-hint">E.g. "Remote concrete estimator (EN/ES), PlanSwift", "Bilingual graphic designer for a roofing company" or "Project coordinator, Procore, part-time".</span>
+              <input type="text" id="job_title" name="job_title" required maxlength="80" aria-describedby="job_title-hint">
+              <p class="field-error"></p>
+            </div>
+            <div class="field" data-field data-error="Choose the category that fits best.">
+              <label for="role_category">Job category<span class="req" aria-hidden="true">*</span></label>
+              <span class="hint" id="role_category-hint">Specialists search by category. Pick the main one; mention anything else in the overview.</span>
+              <select id="role_category" name="role_category" required aria-describedby="role_category-hint">
+                <option value="">Choose a category</option>
+                <optgroup label="Construction">
+                  <option>Project Coordination &amp; Admin</option>
+                  <option>Estimating &amp; Takeoffs</option>
+                  <option>Bookkeeping &amp; Job Costing</option>
+                  <option>Drafting, CAD &amp; BIM</option>
+                  <option>Permits, Compliance &amp; Documents</option>
+                  <option>Scheduling &amp; Dispatch</option>
+                  <option>Procurement &amp; Purchasing</option>
+                  <option>Customer Service &amp; Sales</option>
+                </optgroup>
+                <optgroup label="Design &amp; advertising">
+                  <option>Graphic Design</option>
+                  <option>Advertising &amp; Paid Ads</option>
+                  <option>Social Media Marketing</option>
+                  <option>Video Editing &amp; Animation</option>
+                  <option>3D Rendering &amp; Visualization</option>
+                  <option>Web Design &amp; Development</option>
+                  <option>Copywriting &amp; Translation</option>
+                </optgroup>
+                <optgroup label="Executive assistants">
+                  <option>Executive Assistant: Inbox &amp; Calendar</option>
+                  <option>Executive Assistant: Travel &amp; Operations</option>
+                  <option>Executive Assistant: Client Relations</option>
+                </optgroup>
+                <optgroup label="General">
+                  <option>General Virtual Assistant</option>
+                  <option>Other</option>
+                </optgroup>
+              </select>
+              <p class="field-error"></p>
+            </div>
+
+            <div class="task-matrix" data-task-matrix>
+              <div class="field conditional task-group" data-field data-show-when="role_category=Project Coordination &amp; Admin" data-summary-label="Skills">
+                <span class="group-label" id="skills-0-label">Skills needed: Project Coordination &amp; Admin <span class="optional">(choose any)</span></span>
+                <div class="choice-group cols-2" role="group" aria-labelledby="skills-0-label">
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Procore / Buildertrend updates"> Procore / Buildertrend updates</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Schedule updates"> Schedule updates</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Daily logs &amp; photo uploads"> Daily logs &amp; photo uploads</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="RFIs &amp; submittals"> RFIs &amp; submittals</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Change order paperwork"> Change order paperwork</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Punch lists"> Punch lists</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Subcontractor follow-up"> Subcontractor follow-up</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Meeting notes &amp; agendas"> Meeting notes &amp; agendas</label>
+                </div>
+              </div>
+              <div class="field conditional task-group" data-field data-show-when="role_category=Estimating &amp; Takeoffs" data-summary-label="Skills">
+                <span class="group-label" id="skills-1-label">Skills needed: Estimating &amp; Takeoffs <span class="optional">(choose any)</span></span>
+                <div class="choice-group cols-2" role="group" aria-labelledby="skills-1-label">
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Quantity takeoffs"> Quantity takeoffs</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Plan scaling &amp; markups"> Plan scaling &amp; markups</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Bid package organization"> Bid package organization</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Sending RFQs"> Sending RFQs</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Comparing sub &amp; vendor bids"> Comparing sub &amp; vendor bids</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Bid follow-ups &amp; win/loss tracking"> Bid follow-ups &amp; win/loss tracking</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Finding bid invitations"> Finding bid invitations</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Concrete &amp; sitework estimating"> Concrete &amp; sitework estimating</label>
+                </div>
+              </div>
+              <div class="field conditional task-group" data-field data-show-when="role_category=Bookkeeping &amp; Job Costing" data-summary-label="Skills">
+                <span class="group-label" id="skills-2-label">Skills needed: Bookkeeping &amp; Job Costing <span class="optional">(choose any)</span></span>
+                <div class="choice-group cols-2" role="group" aria-labelledby="skills-2-label">
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Invoice processing"> Invoice processing</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Receipt matching"> Receipt matching</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Job cost tracking"> Job cost tracking</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Pay applications (AIA G702/G703)"> Pay applications (AIA G702/G703)</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Lien waiver tracking"> Lien waiver tracking</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Payroll prep"> Payroll prep</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Cash flow &amp; payment-due lists"> Cash flow &amp; payment-due lists</label>
+                </div>
+              </div>
+              <div class="field conditional task-group" data-field data-show-when="role_category=Drafting, CAD &amp; BIM" data-summary-label="Skills">
+                <span class="group-label" id="skills-3-label">Skills needed: Drafting, CAD &amp; BIM <span class="optional">(choose any)</span></span>
+                <div class="choice-group cols-2" role="group" aria-labelledby="skills-3-label">
+                  <label class="choice"><input type="checkbox" name="job_skills" value="AutoCAD drafting"> AutoCAD drafting</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Revit / BIM modeling"> Revit / BIM modeling</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Shop drawings"> Shop drawings</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="As-built drawings"> As-built drawings</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Permit drawing sets"> Permit drawing sets</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Redlines &amp; markups"> Redlines &amp; markups</label>
+                </div>
+              </div>
+              <div class="field conditional task-group" data-field data-show-when="role_category=Permits, Compliance &amp; Documents" data-summary-label="Skills">
+                <span class="group-label" id="skills-4-label">Skills needed: Permits, Compliance &amp; Documents <span class="optional">(choose any)</span></span>
+                <div class="choice-group cols-2" role="group" aria-labelledby="skills-4-label">
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Permit submittal coordination"> Permit submittal coordination</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Inspection scheduling"> Inspection scheduling</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="COI collection &amp; tracking"> COI collection &amp; tracking</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Safety documentation"> Safety documentation</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Document control"> Document control</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Contract &amp; subcontract filing"> Contract &amp; subcontract filing</label>
+                </div>
+              </div>
+              <div class="field conditional task-group" data-field data-show-when="role_category=Scheduling &amp; Dispatch" data-summary-label="Skills">
+                <span class="group-label" id="skills-5-label">Skills needed: Scheduling &amp; Dispatch <span class="optional">(choose any)</span></span>
+                <div class="choice-group cols-2" role="group" aria-labelledby="skills-5-label">
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Crew &amp; job scheduling"> Crew &amp; job scheduling</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Service call dispatch"> Service call dispatch</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Route planning"> Route planning</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Calendar management"> Calendar management</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Field team check-ins"> Field team check-ins</label>
+                </div>
+              </div>
+              <div class="field conditional task-group" data-field data-show-when="role_category=Procurement &amp; Purchasing" data-summary-label="Skills">
+                <span class="group-label" id="skills-6-label">Skills needed: Procurement &amp; Purchasing <span class="optional">(choose any)</span></span>
+                <div class="choice-group cols-2" role="group" aria-labelledby="skills-6-label">
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Material ordering"> Material ordering</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Supplier quotes"> Supplier quotes</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Purchase orders"> Purchase orders</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Delivery tracking"> Delivery tracking</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Inventory tracking"> Inventory tracking</label>
+                </div>
+              </div>
+              <div class="field conditional task-group" data-field data-show-when="role_category=Customer Service &amp; Sales" data-summary-label="Skills">
+                <span class="group-label" id="skills-7-label">Skills needed: Customer Service &amp; Sales <span class="optional">(choose any)</span></span>
+                <div class="choice-group cols-2" role="group" aria-labelledby="skills-7-label">
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Lead intake &amp; CRM updates"> Lead intake &amp; CRM updates</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Appointment setting"> Appointment setting</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Proposal follow-ups"> Proposal follow-ups</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Client project updates"> Client project updates</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Inbound calls"> Inbound calls</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Review requests"> Review requests</label>
+                </div>
+              </div>
+              <div class="field conditional task-group" data-field data-show-when="role_category=Graphic Design" data-summary-label="Skills">
+                <span class="group-label" id="skills-8-label">Skills needed: Graphic Design <span class="optional">(choose any)</span></span>
+                <div class="choice-group cols-2" role="group" aria-labelledby="skills-8-label">
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Logos &amp; branding"> Logos &amp; branding</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Flyers, brochures &amp; yard signs"> Flyers, brochures &amp; yard signs</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Truck &amp; vehicle wraps"> Truck &amp; vehicle wraps</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Social media graphics"> Social media graphics</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Proposal &amp; presentation design"> Proposal &amp; presentation design</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Print-ready files"> Print-ready files</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Photo editing"> Photo editing</label>
+                </div>
+              </div>
+              <div class="field conditional task-group" data-field data-show-when="role_category=Advertising &amp; Paid Ads" data-summary-label="Skills">
+                <span class="group-label" id="skills-9-label">Skills needed: Advertising &amp; Paid Ads <span class="optional">(choose any)</span></span>
+                <div class="choice-group cols-2" role="group" aria-labelledby="skills-9-label">
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Google Ads"> Google Ads</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Meta (Facebook / Instagram) Ads"> Meta (Facebook / Instagram) Ads</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Google Local Services Ads"> Google Local Services Ads</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Ad creatives"> Ad creatives</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Campaign reporting"> Campaign reporting</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Landing pages"> Landing pages</label>
+                </div>
+              </div>
+              <div class="field conditional task-group" data-field data-show-when="role_category=Social Media Marketing" data-summary-label="Skills">
+                <span class="group-label" id="skills-10-label">Skills needed: Social Media Marketing <span class="optional">(choose any)</span></span>
+                <div class="choice-group cols-2" role="group" aria-labelledby="skills-10-label">
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Content calendars"> Content calendars</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Post design &amp; scheduling"> Post design &amp; scheduling</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Community management"> Community management</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Before-and-after project posts"> Before-and-after project posts</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Short-form video (Reels / TikTok)"> Short-form video (Reels / TikTok)</label>
+                </div>
+              </div>
+              <div class="field conditional task-group" data-field data-show-when="role_category=Video Editing &amp; Animation" data-summary-label="Skills">
+                <span class="group-label" id="skills-11-label">Skills needed: Video Editing &amp; Animation <span class="optional">(choose any)</span></span>
+                <div class="choice-group cols-2" role="group" aria-labelledby="skills-11-label">
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Project video editing"> Project video editing</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Reels / TikTok / Shorts"> Reels / TikTok / Shorts</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Motion graphics"> Motion graphics</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Drone footage editing"> Drone footage editing</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Subtitles (EN/ES)"> Subtitles (EN/ES)</label>
+                </div>
+              </div>
+              <div class="field conditional task-group" data-field data-show-when="role_category=3D Rendering &amp; Visualization" data-summary-label="Skills">
+                <span class="group-label" id="skills-12-label">Skills needed: 3D Rendering &amp; Visualization <span class="optional">(choose any)</span></span>
+                <div class="choice-group cols-2" role="group" aria-labelledby="skills-12-label">
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Exterior renderings"> Exterior renderings</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Interior renderings"> Interior renderings</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="3D floor plans"> 3D floor plans</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Walkthrough animations"> Walkthrough animations</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Material &amp; finish visualization"> Material &amp; finish visualization</label>
+                </div>
+              </div>
+              <div class="field conditional task-group" data-field data-show-when="role_category=Web Design &amp; Development" data-summary-label="Skills">
+                <span class="group-label" id="skills-13-label">Skills needed: Web Design &amp; Development <span class="optional">(choose any)</span></span>
+                <div class="choice-group cols-2" role="group" aria-labelledby="skills-13-label">
+                  <label class="choice"><input type="checkbox" name="job_skills" value="WordPress"> WordPress</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Website updates"> Website updates</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Landing pages"> Landing pages</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="SEO basics"> SEO basics</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Google Business Profile"> Google Business Profile</label>
+                </div>
+              </div>
+              <div class="field conditional task-group" data-field data-show-when="role_category=Copywriting &amp; Translation" data-summary-label="Skills">
+                <span class="group-label" id="skills-14-label">Skills needed: Copywriting &amp; Translation <span class="optional">(choose any)</span></span>
+                <div class="choice-group cols-2" role="group" aria-labelledby="skills-14-label">
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Website &amp; ad copy"> Website &amp; ad copy</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Proposals &amp; bid letters"> Proposals &amp; bid letters</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Translation EN → ES"> Translation EN → ES</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Translation ES → EN"> Translation ES → EN</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Bilingual marketing content"> Bilingual marketing content</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Blog posts"> Blog posts</label>
+                </div>
+              </div>
+              <div class="field conditional task-group" data-field data-show-when="role_category=Executive Assistant: Inbox &amp; Calendar" data-summary-label="Skills">
+                <span class="group-label" id="skills-16-label">Skills needed: Executive Assistant: Inbox &amp; Calendar <span class="optional">(choose any)</span></span>
+                <div class="choice-group cols-2" role="group" aria-labelledby="skills-16-label">
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Inbox management (Gmail / Outlook)"> Inbox management (Gmail / Outlook)</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Calendar &amp; meeting scheduling"> Calendar &amp; meeting scheduling</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Meeting prep, agendas &amp; minutes"> Meeting prep, agendas &amp; minutes</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Daily brief for the executive"> Daily brief for the executive</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Call &amp; email screening"> Call &amp; email screening</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Bilingual email drafting"> Bilingual email drafting</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Superhuman or Front"> Superhuman or Front</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Calendly or scheduling links"> Calendly or scheduling links</label>
+                </div>
+              </div>
+              <div class="field conditional task-group" data-field data-show-when="role_category=Executive Assistant: Travel &amp; Operations" data-summary-label="Skills">
+                <span class="group-label" id="skills-17-label">Skills needed: Executive Assistant: Travel &amp; Operations <span class="optional">(choose any)</span></span>
+                <div class="choice-group cols-2" role="group" aria-labelledby="skills-17-label">
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Travel booking &amp; itineraries"> Travel booking &amp; itineraries</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Expense reports (Expensify / Ramp)"> Expense reports (Expensify / Ramp)</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Vendor &amp; supplier coordination"> Vendor &amp; supplier coordination</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Weekly reports"> Weekly reports</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Procedures (SOPs)"> Procedures (SOPs)</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Task tracking (Asana / ClickUp / Notion)"> Task tracking (Asana / ClickUp / Notion)</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Payroll prep"> Payroll prep</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Office &amp; subscription admin"> Office &amp; subscription admin</label>
+                </div>
+              </div>
+              <div class="field conditional task-group" data-field data-show-when="role_category=Executive Assistant: Client Relations" data-summary-label="Skills">
+                <span class="group-label" id="skills-18-label">Skills needed: Executive Assistant: Client Relations <span class="optional">(choose any)</span></span>
+                <div class="choice-group cols-2" role="group" aria-labelledby="skills-18-label">
+                  <label class="choice"><input type="checkbox" name="job_skills" value="CRM upkeep (HubSpot / Salesforce)"> CRM upkeep (HubSpot / Salesforce)</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Client follow-ups"> Client follow-ups</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Client onboarding"> Client onboarding</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Relationship &amp; contact tracking"> Relationship &amp; contact tracking</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Appointment setting"> Appointment setting</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Newsletters (Mailchimp)"> Newsletters (Mailchimp)</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Bilingual client communication"> Bilingual client communication</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Proposals &amp; contracts (DocuSign)"> Proposals &amp; contracts (DocuSign)</label>
+                </div>
+              </div>
+              <div class="field conditional task-group" data-field data-show-when="role_category=General Virtual Assistant" data-summary-label="Skills">
+                <span class="group-label" id="skills-15-label">Skills needed: General Virtual Assistant <span class="optional">(choose any)</span></span>
+                <div class="choice-group cols-2" role="group" aria-labelledby="skills-15-label">
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Email &amp; inbox management"> Email &amp; inbox management</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Calendar management"> Calendar management</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Data entry"> Data entry</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Research"> Research</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Customer support"> Customer support</label>
+                  <label class="choice"><input type="checkbox" name="job_skills" value="Spreadsheet work"> Spreadsheet work</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="field" data-field data-required data-error="Choose the type of work.">
+              <span class="group-label" id="work_type-label">Type of work<span class="req" aria-hidden="true">*</span></span>
+              <div class="choice-group cols-3" role="radiogroup" aria-labelledby="work_type-label">
+                <label class="choice"><input type="radio" id="work_type" name="work_type" value="Full time"><span>Full time<small>About 40 hrs/week</small></span></label>
+                <label class="choice"><input type="radio" name="work_type" value="Part time"><span>Part time<small>Under 30 hrs/week</small></span></label>
+                <label class="choice"><input type="radio" name="work_type" value="Gig / project"><span>Gig / project<small>One-off or per project</small></span></label>
+              </div>
+              <p class="field-error"></p>
+            </div>
+            <div class="field-row">
+              <div class="field" data-field>
+                <label for="weekly_hours">Hours per week<span class="req" aria-hidden="true">*</span></label>
+                <span class="hint" id="weekly_hours-hint">Your best estimate for gigs.</span>
+                <input type="number" id="weekly_hours" name="weekly_hours" min="1" max="60" required inputmode="numeric" aria-describedby="weekly_hours-hint">
+                <p class="field-error"></p>
+              </div>
+              <div class="field" data-field>
+                <label for="experience_level">Experience level <span class="optional">(optional)</span></label>
+                <span class="hint" id="experience_level-hint">How much experience you expect.</span>
+                <select id="experience_level" name="experience_level" aria-describedby="experience_level-hint">
+                  <option value="">Any</option>
+                  <option>Entry level</option>
+                  <option>Intermediate (2+ years)</option>
+                  <option>Expert (5+ years)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" data-field>
+              <label for="pay_amount">Wage / salary <span class="optional">(optional, shown on the post)</span></label>
+              <span class="hint" id="pay_amount-hint">In US dollars, e.g. "8–12" per hour or "1,200" per month. You pay your hire directly; Puente VA takes no cut.</span>
+              <div class="pay-row">
+                <div class="input-prefix"><span aria-hidden="true">US$</span><input type="text" id="pay_amount" name="pay_amount" maxlength="40" inputmode="decimal" aria-describedby="pay_amount-hint"></div>
+                <select id="pay_period" name="pay_period" aria-label="Paid">
+                  <option>per hour</option>
+                  <option>per month</option>
+                  <option>per project</option>
+                  <option>To be discussed</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field" data-field>
+              <label for="job_description">Job overview<span class="req" aria-hidden="true">*</span></label>
+              <span class="hint" id="job_description-hint">What would a typical week look like, what results you expect, and anything applicants should mention when they apply. You can write it in English, Spanish or both.</span>
+              <textarea id="job_description" name="job_description" required minlength="40" aria-describedby="job_description-hint"></textarea>
+              <p class="field-error"></p>
+            </div>
+
+            <div class="field" data-field data-summary-label="Software">
+              <span class="group-label">Software your hire will use <span class="optional">(choose any)</span></span>
+              <span class="hint" id="software-hint">You provide the licenses and access. Specialists list the tools they've used.</span>
+              <p class="choice-subhead" id="sw-0">Construction</p>
+              <div class="choice-group cols-3" role="group" aria-labelledby="sw-0">
+                <label class="choice"><input type="checkbox" name="software" value="Procore"> Procore</label>
+                <label class="choice"><input type="checkbox" name="software" value="Buildertrend"> Buildertrend</label>
+                <label class="choice"><input type="checkbox" name="software" value="Bluebeam Revu"> Bluebeam Revu</label>
+                <label class="choice"><input type="checkbox" name="software" value="PlanSwift"> PlanSwift</label>
+                <label class="choice"><input type="checkbox" name="software" value="STACK"> STACK</label>
+                <label class="choice"><input type="checkbox" name="software" value="AutoCAD"> AutoCAD</label>
+                <label class="choice"><input type="checkbox" name="software" value="Revit"> Revit</label>
+                <label class="choice"><input type="checkbox" name="software" value="SketchUp"> SketchUp</label>
+                <label class="choice"><input type="checkbox" name="software" value="QuickBooks"> QuickBooks</label>
+                <label class="choice"><input type="checkbox" name="software" value="Xero"> Xero</label>
+                <label class="choice"><input type="checkbox" name="software" value="ServiceTitan"> ServiceTitan</label>
+                <label class="choice"><input type="checkbox" name="software" value="Jobber"> Jobber</label>
+              </div>
+              <p class="choice-subhead" id="sw-1">Design &amp; video</p>
+              <div class="choice-group cols-3" role="group" aria-labelledby="sw-1">
+                <label class="choice"><input type="checkbox" name="software" value="Adobe Photoshop"> Adobe Photoshop</label>
+                <label class="choice"><input type="checkbox" name="software" value="Adobe Illustrator"> Adobe Illustrator</label>
+                <label class="choice"><input type="checkbox" name="software" value="Adobe InDesign"> Adobe InDesign</label>
+                <label class="choice"><input type="checkbox" name="software" value="Adobe Premiere Pro"> Adobe Premiere Pro</label>
+                <label class="choice"><input type="checkbox" name="software" value="Adobe After Effects"> Adobe After Effects</label>
+                <label class="choice"><input type="checkbox" name="software" value="Canva"> Canva</label>
+                <label class="choice"><input type="checkbox" name="software" value="Figma"> Figma</label>
+                <label class="choice"><input type="checkbox" name="software" value="CapCut"> CapCut</label>
+                <label class="choice"><input type="checkbox" name="software" value="Lumion"> Lumion</label>
+                <label class="choice"><input type="checkbox" name="software" value="Enscape"> Enscape</label>
+                <label class="choice"><input type="checkbox" name="software" value="3ds Max"> 3ds Max</label>
+              </div>
+              <p class="choice-subhead" id="sw-2">Marketing &amp; office</p>
+              <div class="choice-group cols-3" role="group" aria-labelledby="sw-2">
+                <label class="choice"><input type="checkbox" name="software" value="Google Ads"> Google Ads</label>
+                <label class="choice"><input type="checkbox" name="software" value="Meta Ads Manager"> Meta Ads Manager</label>
+                <label class="choice"><input type="checkbox" name="software" value="HubSpot"> HubSpot</label>
+                <label class="choice"><input type="checkbox" name="software" value="GoHighLevel"> GoHighLevel</label>
+                <label class="choice"><input type="checkbox" name="software" value="WordPress"> WordPress</label>
+                <label class="choice"><input type="checkbox" name="software" value="Excel or Google Sheets"> Excel / Sheets</label>
+                <label class="choice"><input type="checkbox" name="software" value="Google Workspace or Microsoft 365"> Google / Microsoft 365</label>
+              </div>
+            </div>
+            <div class="field" data-field>
+              <label for="software_other">Other software not listed <span class="optional">(optional)</span></label>
+              <span class="hint" id="software_other-hint">Separate them with commas.</span>
+              <input type="text" id="software_other" name="software_other" maxlength="120" aria-describedby="software_other-hint" placeholder="e.g. CoConstruct, Sage 100 Contractor, DaVinci Resolve">
+            </div>
+
+            <div class="field-row">
+              <div class="field" data-field>
+                <label for="time_zone">Your time zone<span class="req" aria-hidden="true">*</span></label>
+                <select id="time_zone" name="time_zone" required>
+                  <option value="">Choose one</option>
+                  <optgroup label="United States">
+                    <option>US Eastern (ET)</option>
+                    <option>US Central (CT)</option>
+                    <option>US Mountain (MT)</option>
+                    <option>US Pacific (PT)</option>
+                  </optgroup>
+                  <optgroup label="Spain">
+                    <option>Spain, mainland (CET/CEST)</option>
+                    <option>Canary Islands (WET/WEST)</option>
+                  </optgroup>
+                  <optgroup label="Latin America">
+                    <option>Mexico City (CST)</option>
+                    <option>Colombia / Peru / Ecuador (UTC−5)</option>
+                    <option>Chile / Argentina (UTC−3 / −4)</option>
+                    <option>Other Latin America</option>
+                  </optgroup>
+                  <option>Other</option>
+                </select>
+                <p class="field-error"></p>
+              </div>
+              <div class="field" data-field>
+                <label for="start_timeframe">When do you want to hire?<span class="req" aria-hidden="true">*</span></label>
+                <select id="start_timeframe" name="start_timeframe" required>
+                  <option value="">Choose one</option>
+                  <option>As soon as possible</option>
+                  <option>Within 1 month</option>
+                  <option>In 1–3 months</option>
+                  <option>Just exploring for now</option>
+                </select>
+                <p class="field-error"></p>
+              </div>
+            </div>
+            <div class="field" data-field>
+              <label for="schedule">Working days and hours <span class="optional">(optional)</span></label>
+              <span class="hint" id="schedule-hint">In your time zone, e.g. "Mon–Fri 8 a.m.–5 p.m." or "flexible, before bid deadlines".</span>
+              <input type="text" id="schedule" name="schedule" maxlength="200" aria-describedby="schedule-hint">
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section" id="step-language" data-progress-label="Language requirements">
+            <legend><span class="step-num">2</span>Language requirements</legend>
+            <p class="section-intro">Every specialist's English and Spanish are assessed. Translation and interpretation are separate assessments, so choose them only if the role really needs them.</p>
+            <div class="field-row">
+              <div class="field" data-field>
+                <label for="min_english">Minimum English level<span class="req" aria-hidden="true">*</span></label>
+                <select id="min_english" name="min_english" required>
+                  <option value="">Choose one</option>
+                  <option>Native or near-native</option>
+                  <option>Fluent: formal business writing and calls</option>
+                  <option>Advanced: occasional mistakes are fine</option>
+                </select>
+                <p class="field-error"></p>
+              </div>
+              <div class="field" data-field>
+                <label for="min_spanish">Minimum Spanish level<span class="req" aria-hidden="true">*</span></label>
+                <select id="min_spanish" name="min_spanish" required>
+                  <option value="">Choose one</option>
+                  <option>Native or near-native</option>
+                  <option>Fluent: formal business writing and calls</option>
+                  <option>Advanced: occasional mistakes are fine</option>
+                </select>
+                <p class="field-error"></p>
+              </div>
+            </div>
+            <div class="field" data-field data-required data-error="Choose at least one way your hire will use the languages.">
+              <span class="group-label" id="language_needs-label">How will your hire use English and Spanish?<span class="req" aria-hidden="true">*</span></span>
+              <div class="choice-group" role="group" aria-labelledby="language_needs-label">
+                <label class="choice"><input type="checkbox" id="language_needs" name="language_needs" value="Bilingual support (written)"><span>Bilingual support, written<small>Emails and messages with clients, crews, subs and suppliers</small></span></label>
+                <label class="choice"><input type="checkbox" name="language_needs" value="Bilingual support (calls)"><span>Bilingual support, spoken<small>Calls with crews, subs, inspectors or homeowners</small></span></label>
+                <label class="choice"><input type="checkbox" name="language_needs" value="Bilingual content"><span>Bilingual content<small>Ads, social posts, flyers and web pages in both languages</small></span></label>
+                <label class="choice"><input type="checkbox" name="language_needs" value="Written translation"><span>Written translation <em>(separate assessment)</em><small>Scopes of work, proposals, marketing material, safety notices</small></span></label>
+                <label class="choice"><input type="checkbox" name="language_needs" value="Spoken interpretation"><span>Spoken interpretation <em>(separate assessment)</em><small>Crew briefings, sub coordination calls, client walkthrough calls</small></span></label>
+              </div>
+              <p class="field-error"></p>
+            </div>
+            <div class="field conditional" data-field data-show-when="language_needs=Written translation|Spoken interpretation" data-required data-error="Choose the direction you need." data-check-direction>
+              <span class="group-label" id="translation_direction-label">Translation or interpretation direction<span class="req" aria-hidden="true">*</span></span>
+              <span class="hint" id="translation_direction-hint">Candidates are matched on the direction(s) they passed.</span>
+              <div class="choice-group cols-3" role="radiogroup" aria-labelledby="translation_direction-label" aria-describedby="translation_direction-hint">
+                <label class="choice"><input type="radio" id="translation_direction" name="translation_direction" value="Spanish to English"> Spanish → English</label>
+                <label class="choice"><input type="radio" name="translation_direction" value="English to Spanish"> English → Spanish</label>
+                <label class="choice"><input type="radio" name="translation_direction" value="Both directions"> Both directions</label>
+              </div>
+              <p class="field-hint-warning" data-direction-warning hidden></p>
+              <p class="field-error"></p>
+            </div>
+            <div class="field bridge-field" data-field>
+              <span class="group-label">Who will your assistant talk to? <span class="optional">(optional, helps us match you)</span></span>
+              <span class="hint">Tick who speaks only one language. Your assistant bridges the two sides, so you don't have to.</span>
+              <div class="bridge-cols">
+                <div>
+                  <span class="group-label small" id="talk_es-label">Only speaks Spanish</span>
+                  <div class="choice-group" role="group" aria-labelledby="talk_es-label">
+                    <label class="choice"><input type="checkbox" name="talk_es" value="Crew and workers"> Crew and workers</label>
+                    <label class="choice"><input type="checkbox" name="talk_es" value="Subcontractors"> Subcontractors</label>
+                    <label class="choice"><input type="checkbox" name="talk_es" value="Customers"> Customers</label>
+                    <label class="choice"><input type="checkbox" name="talk_es" value="Suppliers"> Suppliers</label>
+                  </div>
+                </div>
+                <div>
+                  <span class="group-label small" id="talk_en-label">Only speaks English</span>
+                  <div class="choice-group" role="group" aria-labelledby="talk_en-label">
+                    <label class="choice"><input type="checkbox" name="talk_en" value="Inspectors and the city"> Inspectors and the city</label>
+                    <label class="choice"><input type="checkbox" name="talk_en" value="General contractors"> General contractors</label>
+                    <label class="choice"><input type="checkbox" name="talk_en" value="Customers and homeowners"> Customers and homeowners</label>
+                    <label class="choice"><input type="checkbox" name="talk_en" value="Suppliers"> Suppliers</label>
+                    <label class="choice"><input type="checkbox" name="talk_en" value="Insurance, banks and lenders"> Insurance, banks and lenders</label>
+                  </div>
+                </div>
+              </div>
+              <span class="group-label small" id="channels-label">How?</span>
+              <div class="choice-group cols-3" role="group" aria-labelledby="channels-label">
+                <label class="choice"><input type="checkbox" name="channels" value="Phone calls"> Phone calls</label>
+                <label class="choice"><input type="checkbox" name="channels" value="Live three-way calls"> Live three-way calls (interpreting)</label>
+                <label class="choice"><input type="checkbox" name="channels" value="Texts and WhatsApp"> Texts and WhatsApp</label>
+                <label class="choice"><input type="checkbox" name="channels" value="Email"> Email</label>
+                <label class="choice"><input type="checkbox" name="channels" value="Video calls"> Video calls</label>
+              </div>
+            </div>
+            <div class="field" data-field>
+              <label for="language_notes">Anything else about language? <span class="optional">(optional)</span></label>
+              <span class="hint" id="language_notes-hint">For example, a regional variety of Spanish, a preferred level of formality, or industry terms.</span>
+              <textarea id="language_notes" name="language_notes" aria-describedby="language_notes-hint" style="min-height: 80px;"></textarea>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section" id="step-confirm" data-progress-label="Confirmation">
+            <legend class="visually-hidden">Confirmation</legend>
+            <div class="field" data-field>
+              <span class="group-label" id="publish-label">When you post</span>
+              <div class="choice-group cols-2" role="radiogroup" aria-labelledby="publish-label">
+                <label class="choice"><input type="radio" id="publish" name="publish" value="yes" checked><span>Publish it now<small>Live on the job board right away</small></span></label>
+                <label class="choice"><input type="radio" name="publish" value="no"><span>Save as a draft<small>Publish later from your dashboard</small></span></label>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Post my job</button>
+              <p class="small muted">The Free plan keeps up to 3 job posts live at once. You can edit or close a post anytime from your dashboard.</p>
+              <p class="privacy-note small">Please <strong>don't include passwords or your customers' personal information</strong> (names, phone numbers, addresses or account details) in your job post.</p>
+            </div>
+            <div class="submit-error" data-submit-error tabindex="-1" role="alert" hidden>
+              Something went wrong and your details weren't sent. Please try again in a moment.
+            </div>
+          </fieldset>
+        </form>
+
+        <section class="success-state" data-success tabindex="-1" hidden aria-labelledby="success-title">
+          <div class="success-badge" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <div data-when-sent hidden>
+            <h2 id="success-title" data-success-title>Your job is live</h2>
+            <p data-success-lead>Specialists can see it on the job board now and apply with their profile.</p>
+            <p class="notice" data-success-notice hidden></p>
+            <ol>
+              <li>Applications appear on your dashboard. Open a profile to see the specialist's assessed English and Spanish.</li>
+              <li>Replying to applicants is always free. Want more applicants? Sponsor the job from your dashboard and pay only per click.</li>
+            </ol>
+            <p><a class="btn btn-primary" href="dashboard.html">Go to my dashboard</a></p>
+            <p data-contact-email hidden>Questions in the meantime? Email <a href="#"></a>.</p>
+          </div>
+          <div data-when-preview hidden>
+            <h2 id="preview-title">Your job post preview is ready, but nothing was sent</h2>
+            <p>This site is still in preview, and the platform isn't connected yet. Here's your job post as candidates would see it, followed by everything you entered:</p>
+          </div>
+          <div class="job-preview job-preview-large" data-job-preview-copy></div>
+          <dl class="summary-list" data-summary></dl>
+          <button type="button" class="btn btn-secondary" data-edit-answers>Edit answers</button>
+        </section>
+      </div>
+
+      <aside class="form-aside" aria-label="Job post preview and your progress">
+        <div class="card">
+          <div class="job-preview" data-job-preview aria-live="polite">
+            <span class="job-preview-label">Job post preview</span>
+            <h2 class="job-preview-title" data-preview="job_title" data-empty="Your job title">Your job title</h2>
+            <p class="job-preview-company">
+              <span data-preview="_business_name" data-empty="Your company">Your company</span>
+              <span aria-hidden="true">·</span>
+              <span data-preview="_business_location" data-empty="Location">Location</span>
+            </p>
+            <ul class="job-preview-tags">
+              <li data-preview="role_category" data-hide-empty></li>
+              <li data-preview="work_type" data-hide-empty></li>
+              <li data-preview="weekly_hours" data-suffix=" hrs/week" data-hide-empty></li>
+              <li data-preview="time_zone" data-hide-empty></li>
+              <li data-preview="_profile_markets" data-prefix="Projects in " data-hide-empty></li>
+            </ul>
+            <p class="job-preview-skills" data-preview="job_skills" data-prefix="Skills: " data-hide-empty></p>
+            <p class="job-preview-langs" data-preview="software" data-prefix="Software: " data-hide-empty></p>
+            <p class="job-preview-langs" data-preview="software_other" data-prefix="Other software: " data-hide-empty></p>
+            <p class="job-preview-langs" data-preview="language_needs" data-empty="Language requirements appear here"></p>
+            <p class="job-preview-langs" data-preview="translation_direction" data-prefix="Direction: " data-hide-empty></p>
+            <p class="job-preview-langs" data-preview="talk_es" data-prefix="Talks in Spanish with: " data-hide-empty></p>
+            <p class="job-preview-langs" data-preview="talk_en" data-prefix="Talks in English with: " data-hide-empty></p>
+            <p class="job-preview-langs" data-preview="channels" data-prefix="By: " data-hide-empty></p>
+            <p class="job-preview-desc" data-preview="job_description" data-empty="Your job description appears here as you type."></p>
+            <p class="job-preview-pay" data-preview="_pay" data-prefix="Wage: " data-hide-empty></p>
+          </div>
+          <h3 class="aside-subhead">Your progress</h3>
+          <ol class="progress-list" data-progress aria-label="Form sections"></ol>
+          <p class="small muted">You hire and pay directly. No commissions or markups. <a href="dashboard.html">Plans are in your dashboard</a></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="home-footer">
+    <div class="wrap">
+      <ul class="home-footer-links">
+        <li><a href="https://www.facebook.com/groups/1204661668735662" target="_blank" rel="noopener">Join our Facebook group</a></li>
+        <li><a href="construction-spanish.html">Construction Spanish glossary</a></li>
+        <li><a href="construction-spanish-phrases.html">Construction Spanish phrases</a></li>
+        <li><a href="hire-bilingual-assistant-construction.html">Hire a bilingual assistant</a></li>
+        <li><a href="construction-estimator-virtual-assistant-cost.html">Estimating assistant cost</a></li>
+        <li><a href="hispanic-construction-workforce-statistics.html">Hispanic construction workforce stats</a></li>
+        <li><a href="construction-calculators.html">Construction calculators</a></li>
+        <li><a href="construction-planner.html">Schedule planner</a></li>
+        <li><a href="resume-ats-checker.html">Resume ATS checker</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">My dashboard</a></li>
+      </ul>
+      <ul class="home-footer-links home-footer-legal">
+        <li>© <span id="year">2026</span> Puente VA</li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth-ui.js?v=20261222b"></script>
+  <script src="js/main.js"></script>
+  <script src="js/hire-pick.js"></script>
+<script src="js/paypal-logo.js" defer></script>
+</body>
+</html>

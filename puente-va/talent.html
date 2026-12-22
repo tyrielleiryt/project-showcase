@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' blob: https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <link rel="stylesheet" href="css/demo.css">
+  <script src="js/demo.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo: Find specialists — Puente VA</title>
+  <link rel="canonical" href="https://puenteva.com/talent">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="img/app/icon.svg" type="image/svg+xml">
+  <script src="js/i18n-es.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/embed.js"></script>
+  <meta name="theme-color" content="#1f5c5a">
+  <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Puente VA">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <script src="js/assistant.js" defer></script>
+</head>
+<body data-page="talent">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Puente VA home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Puente VA
+      </a>
+      <nav class="app-nav" aria-label="Account">
+        <a class="app-nav-link" href="dashboard.html">Dashboard</a>
+        <a class="app-nav-link" href="talent.html" aria-current="page">Find specialists</a>
+        <a class="app-nav-link" href="messages.html">Messages <span class="nav-badge" data-unread hidden></span></a>
+        <a class="app-nav-link" href="toolkit.html#hr/pipeline">HR Desk</a>
+        <button type="button" class="btn-link" data-logout>Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="app-main">
+    <div class="wrap">
+      <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+      <div class="app-head">
+        <div>
+          <span class="eyebrow">Directory</span>
+          <h1 class="app-title">Find bilingual construction specialists</h1>
+          <p class="muted" data-plan-note></p>
+        </div>
+      </div>
+
+      <div class="talent-layout">
+        <form class="card talent-filters" data-filters aria-label="Filters">
+          <div class="field match-picker" data-match-picker hidden>
+            <label for="f-job">Match to your job</label>
+            <select id="f-job" name="job" data-job-select>
+              <option value="">Don't match to a job</option>
+            </select>
+            <p class="small muted">Ranks specialists by how well their software, skills, category, experience and languages fit the job.</p>
+            <label class="filter-option" data-strong-wrap hidden><input type="checkbox" name="strong" value="1"> Strong matches only (70%+)</label>
+          </div>
+          <div class="field">
+            <label for="f-q">Search</label>
+            <input type="search" id="f-q" name="q" placeholder="e.g. takeoffs, RFIs, QS">
+          </div>
+          <div class="field">
+            <label for="f-pillar">Category</label>
+            <select id="f-pillar" name="pillar">
+              <option value="">All categories</option>
+              <optgroup label="Construction">
+                <option>Project Coordination &amp; Admin</option>
+                <option>Estimating &amp; Takeoffs</option>
+                <option>Bookkeeping &amp; Job Costing</option>
+                <option>Drafting, CAD &amp; BIM</option>
+                <option>Permits, Compliance &amp; Documents</option>
+                <option>Scheduling &amp; Dispatch</option>
+                <option>Procurement &amp; Purchasing</option>
+                <option>Customer Service &amp; Sales</option>
+              </optgroup>
+              <optgroup label="Design &amp; advertising">
+                <option>Graphic Design</option>
+                <option>Advertising &amp; Paid Ads</option>
+                <option>Social Media Marketing</option>
+                <option>Video Editing &amp; Animation</option>
+                <option>3D Rendering &amp; Visualization</option>
+                <option>Web Design &amp; Development</option>
+                <option>Copywriting &amp; Translation</option>
+              </optgroup>
+              <optgroup label="Executive assistants">
+                  <option>Executive Assistant: Inbox &amp; Calendar</option>
+                  <option>Executive Assistant: Travel &amp; Operations</option>
+                  <option>Executive Assistant: Client Relations</option>
+                </optgroup>
+                <optgroup label="General">
+                <option>General Virtual Assistant</option>
+              </optgroup>
+            </select>
+          </div>
+          <fieldset class="filter-group">
+            <legend>Software <span class="small muted">(any of these, most matches first)</span></legend>
+            <label class="filter-option"><input type="checkbox" name="tool" value="Procore"> Procore</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="Buildertrend"> Buildertrend</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="Bluebeam Revu"> Bluebeam Revu</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="PlanSwift"> PlanSwift</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="STACK"> STACK</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="AutoCAD"> AutoCAD</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="Revit"> Revit</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="SketchUp"> SketchUp</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="QuickBooks"> QuickBooks</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="Xero"> Xero</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="ServiceTitan"> ServiceTitan</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="Jobber"> Jobber</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="Adobe Photoshop"> Adobe Photoshop</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="Adobe Illustrator"> Adobe Illustrator</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="Adobe InDesign"> Adobe InDesign</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="Adobe Premiere Pro"> Adobe Premiere Pro</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="Adobe After Effects"> Adobe After Effects</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="Canva"> Canva</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="Figma"> Figma</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="CapCut"> CapCut</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="Lumion"> Lumion</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="Enscape"> Enscape</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="3ds Max"> 3ds Max</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="Google Ads"> Google Ads</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="Meta Ads Manager"> Meta Ads Manager</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="HubSpot"> HubSpot</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="GoHighLevel"> GoHighLevel</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="WordPress"> WordPress</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="Excel or Google Sheets"> Excel or Google Sheets</label>
+            <label class="filter-option"><input type="checkbox" name="tool" value="Google Workspace or Microsoft 365"> Google Workspace or Microsoft 365</label>
+          </fieldset>
+          <fieldset class="filter-group">
+            <legend>Assessed language skills</legend>
+            <label class="filter-option"><input type="checkbox" name="skill" value="translation_es_en"> Translation ES → EN</label>
+            <label class="filter-option"><input type="checkbox" name="skill" value="translation_en_es"> Translation EN → ES</label>
+            <label class="filter-option"><input type="checkbox" name="skill" value="interpretation"> Interpretation-ready (passed live call role-play)</label>
+            <label class="filter-option"><input type="checkbox" name="constructionSpanish" value="1"> Construction Spanish</label>
+          </fieldset>
+          <div class="field">
+            <label for="f-variety">Spanish they're comfortable with</label>
+            <select id="f-variety" name="variety">
+              <option value="">Any</option>
+              <option value="Mexican">Mexican</option>
+              <option value="Central American">Central American</option>
+              <option value="Caribbean">Caribbean</option>
+              <option value="South American">South American</option>
+              <option value="Spain">Spain</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-hours">Hours per week</label>
+            <select id="f-hours" name="hours">
+              <option value="">Any</option>
+              <option value="6-8">6–8 hours</option>
+              <option value="10-12">10–12 hours</option>
+              <option value="13-20">13–20 hours</option>
+              <option value="More than 20">More than 20 hours</option>
+            </select>
+          </div>
+          <button type="button" class="btn-link" data-clear-filters>Clear filters</button>
+        </form>
+
+        <section aria-labelledby="results-h">
+          <h2 id="results-h" class="visually-hidden">Results</h2>
+          <p class="small muted results-count" data-results-count aria-live="polite"></p>
+          <ul class="talent-grid" data-results></ul>
+          <div class="empty-state" data-results-empty hidden>
+            <p><strong>No specialists match these filters yet.</strong> Try fewer filters. Profiles appear here once their language assessments are complete.</p>
+          </div>
+          <nav class="pager" data-pager aria-label="Pages" hidden>
+            <button type="button" class="btn btn-secondary btn-sm" data-prev>Previous</button>
+            <span class="small muted" data-page-label></span>
+            <button type="button" class="btn btn-secondary btn-sm" data-next>Next</button>
+          </nav>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="upgrade-dialog profile-dialog" data-profile-dialog aria-labelledby="pd-name">
+    <form method="dialog" class="upgrade-close-form"><button class="dialog-close" aria-label="Close">×</button></form>
+    <div data-profile-body></div>
+  </dialog>
+
+  <dialog class="upgrade-dialog compose-dialog" data-compose-dialog aria-labelledby="compose-title">
+    <form method="dialog" class="upgrade-close-form"><button class="dialog-close" aria-label="Close">×</button></form>
+    <span class="eyebrow">New message</span>
+    <h2 id="compose-title" data-compose-title>Message</h2>
+    <p class="small muted" data-compose-credit></p>
+    <form data-compose-form novalidate>
+      <div class="field" data-field>
+        <label for="compose-body">Your message</label>
+        <textarea id="compose-body" name="body" required maxlength="4000" placeholder="Introduce your company and the role, and suggest a time for a video call."></textarea>
+        <p class="field-error"></p>
+      </div>
+      <button type="submit" class="btn btn-primary">Send message</button>
+    </form>
+  </dialog>
+
+  <dialog class="upgrade-dialog" data-upgrade-dialog aria-labelledby="upgrade-title">
+    <form method="dialog" class="upgrade-close-form"><button class="dialog-close" aria-label="Close">×</button></form>
+    <span class="eyebrow">Balance</span>
+    <h2 id="upgrade-title" data-upgrade-title>Add funds</h2>
+    <p class="muted" data-upgrade-message></p>
+    <div class="upgrade-options" data-upgrade-options></div>
+    <p class="small muted">Payments are handled by PayPal; your card and PayPal details never reach Puente VA. Funds don't expire. You're never charged more than your balance.</p>
+    <div class="upgrade-actions" data-upgrade-secondary></div>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/roles.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/talent-roles.js"></script>
+  <script src="js/hscroll.js"></script>
+<script src="js/paypal-logo.js" defer></script>
+</body>
+</html>

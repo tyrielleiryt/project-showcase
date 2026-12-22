@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' blob: https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <link rel="stylesheet" href="css/demo.css">
+  <script src="js/demo.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo: Free Invoice and Expense Tools for Freelancers | Puente VA</title>
+  <meta name="description" content="Free tools for freelancers and virtual assistants: an invoice generator, an expense tracker and a resume and cover letter builder.">
+  <link rel="canonical" href="https://puenteva.com/toolkit">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Puente VA"><meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Demo: Free Invoice and Expense Tools for Freelancers | Puente VA"><meta property="og:description" content="Free tools for freelancers and virtual assistants: an invoice generator, an expense tracker and a resume and cover letter builder."><meta property="og:url" content="https://puenteva.com/toolkit"><meta property="og:image" content="https://puenteva.com/img/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Demo: Free Invoice and Expense Tools for Freelancers | Puente VA"><meta name="twitter:description" content="Free tools for freelancers and virtual assistants: an invoice generator, an expense tracker and a resume and cover letter builder."><meta name="twitter:image" content="https://puenteva.com/img/og-default.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/resume.css">
+  <link rel="icon" href="img/app/icon.svg" type="image/svg+xml">
+  <script src="js/i18n-es.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/embed.js"></script>
+  <meta name="theme-color" content="#1f5c5a">
+  <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Puente VA">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <script src="js/assistant.js" defer></script>
+</head>
+<body data-page="toolkit">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Puente VA home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Puente VA
+      </a>
+      <nav class="app-nav" aria-label="Account">
+        <a class="app-nav-link" href="profile.html">My profile</a>
+        <a class="app-nav-link" href="jobs.html">Find jobs</a>
+        <a class="app-nav-link" href="messages.html">Messages <span class="nav-badge" data-unread hidden></span></a>
+        <a class="app-nav-link" href="career.html">Learning Resources</a>
+        <a class="app-nav-link" href="toolkit.html" aria-current="page">Toolkit</a>
+        <button type="button" class="btn-link" data-logout>Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="tk-main">
+    <h1 class="visually-hidden">Free invoice, expense and time tracking tools for freelancers</h1>
+    <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+    <p class="app-loading muted wrap" data-tk-loading>Loading your Toolkit…</p>
+
+    <section class="wrap tk-gate" data-tk-gate hidden></section>
+
+    <div class="tk-shell" data-tk-app hidden>
+      <aside class="tk-side" aria-label="Toolkit">
+        <p class="tk-side-title">Puente VA Toolkit <span class="tk-free">Free</span></p>
+        <nav class="tk-side-nav">
+          <a href="#home" data-tk-tab="home" data-tk-role="worker"><span aria-hidden="true">⌂</span> Home</a>
+          <a href="dashboard.html" data-tk-role="employer" hidden><span aria-hidden="true">⌂</span> Dashboard</a>
+          <a href="#hrhub" data-tk-tab="hrhub" data-also="#hr" data-tk-role="employer" hidden><span aria-hidden="true">▦</span> HR &amp; Recruiting Desk</a>
+          <p class="tk-side-group" aria-hidden="true" data-tk-role="employer">Hiring</p>
+          <a href="hire.html" class="tk-in-group" data-tk-role="employer" hidden><span aria-hidden="true">＋</span> Post a job</a>
+          <a href="talent.html" class="tk-in-group" data-tk-role="employer" hidden><span aria-hidden="true">⌕</span> Find specialists</a>
+          <a href="messages.html" class="tk-in-group" data-tk-role="employer" hidden><span aria-hidden="true">✆</span> Messages</a>
+          <a href="plans.html" class="tk-in-group" data-tk-role="employer" hidden><span aria-hidden="true">◆</span> Plans</a>
+          <a href="team.html" class="tk-in-group" data-tk-role="employer" hidden><span aria-hidden="true">☺</span> Team</a>
+          <a data-tk-role="worker" href="#construction" data-tk-tab="construction" data-also="#estimate,#expense,#tracker,#project,#database,#invoice,#library"><span aria-hidden="true">▤</span> Construction VA Tools</a>
+          <a data-tk-role="worker" href="#eatools" data-tk-tab="eatools" data-also="#ea"><span aria-hidden="true">☀</span> Executive Assistant Tools</a>
+          <a data-tk-role="worker" href="#career/resume" data-tk-tab="resume"><span aria-hidden="true">▤</span> Resume/CV Generator</a>
+          <a data-tk-role="worker" href="#career/cover" data-tk-tab="cover"><span aria-hidden="true">✉</span> Cover Letter Generator</a>
+          <p class="tk-side-group" aria-hidden="true" data-tk-role="worker">For everyone</p>
+          <a data-tk-role="worker" href="#career" data-tk-tab="career"><span aria-hidden="true">★</span> Career</a>
+          <a data-tk-role="worker" href="#invoices/quick" data-tk-tab="invgen"><span aria-hidden="true">🧾</span> Invoice Generator</a>
+          <a data-tk-role="worker" href="#scheduler" data-tk-tab="scheduler"><span aria-hidden="true">▦</span> Scheduler</a>
+        </nav>
+        <p class="tk-save small muted" data-tk-save aria-live="polite"></p>
+      </aside>
+      <a class="tk-back tk-crumb" href="#construction" data-tk-crumb hidden>← Construction VA Tools</a>
+      <div class="tk-view" data-tk-view></div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/tk-invmath.js"></script>
+  <script src="js/toolkit.js"></script>
+  <script src="js/toolkit-library.js"></script>
+  <script src="js/tk-estimate.js"></script>
+  <script src="js/tk-proposal.js"></script>
+  <script src="js/tk-schedule.js"></script>
+  <script src="js/tk-workflow.js"></script>
+  <script src="js/tk-manpower.js"></script>
+  <script src="js/tk-preview.js"></script>
+  <script src="js/tk-database.js"></script>
+  <script src="js/tk-expenses.js"></script>
+  <script src="js/tk-bidreader.js"></script>
+  <script src="js/tk-handover.js"></script>
+  <script src="js/tk-control.js"></script>
+  <script src="js/tk-takeoff.js"></script>
+  <script src="js/tk-tip.js"></script>
+  <script src="js/tk-phonerows.js"></script>
+  <script src="js/tk-projects.js"></script>
+  <script src="js/tk-prjviews.js"></script>
+  <script src="js/tk-invoice2.js"></script>
+  <script src="js/tk-invstore.js"></script>
+  <script src="js/tk-quickinvoice.js"></script>
+  <script src="js/tk-scheduler.js"></script>
+  <script src="js/tk-library.js"></script>
+  <script src="js/tk-career.js"></script>
+  <script src="js/tk-geo.js"></script>
+  <script src="js/tk-resume.js"></script>
+  <script src="js/tk-resume-wizard.js"></script>
+  <script src="js/tk-coverwizard.js"></script>
+  <script src="js/tk-holidays.js"></script>
+  <script src="js/tk-ea.js"></script>
+  <script src="js/tk-ea-sched.js"></script>
+  <script src="js/tk-hr.js"></script>
+  <script src="js/tk-mail.js"></script>
+  <script src="js/tk-mobile.js"></script>
+  <script src="js/tk-share.js"></script>
+  <script src="js/hscroll.js"></script>
+<script src="js/paypal-logo.js" defer></script>
+</body>
+</html>

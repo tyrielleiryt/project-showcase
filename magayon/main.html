@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="demo/bar.css">
+  <meta charset="UTF-8">
+  <title>Demo: Magayon Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="main.css?v=20260917a">
+</head>
+<body>
+
+<header class="top-bar">
+  <button id="sidebarToggle" class="sidebar-toggle-btn" aria-label="Open menu"><i data-icon="menu"></i></button>
+
+  <div class="brand">
+    <span class="icon" data-icon="utensils"></span>
+    <span class="title">POS</span>
+  </div>
+
+  <div id="datetime"></div>
+
+  <button id="systemRefreshBtn" class="nav-btn-topbar-plain" title="Force-refresh if something isn't loading"><i data-icon="refresh-cw"></i> System Refresh</button>
+  <button id="setTrackerTopBtn" class="nav-btn nav-btn-topbar" data-view="salesExpensesTracker"><i data-icon="trending-up"></i> Sales and Expenses Tracker</button>
+  <button id="opexTopBtn" class="nav-btn-topbar-plain"><i data-icon="settings"></i> Overhead (OPEX)</button>
+
+  <button id="adminChatToggle" class="chat-toggle">
+  <i data-icon="message-circle"></i> Chat
+  <span id="adminChatUnreadBadge" class="chat-badge hidden">1</span>
+</button>
+
+  <button id="logoutBtn" class="logout-btn"><i data-icon="log-out"></i> LOGOUT</button>
+</header>
+
+<div class="admin-layout">
+
+  <aside class="sidebar">
+    <button class="nav-btn active" data-view="dailyInventory"><i data-icon="clipboard-list"></i> Daily Inventory System</button>
+    <button class="nav-btn" data-view="dailySales"><i data-icon="receipt"></i> Daily Sales</button>
+    <button class="nav-btn" data-view="locationStaffAttendance"><i data-icon="store"></i> Workforce &amp; Operations</button>
+    <button class="nav-btn" data-view="categoriesProducts"><i data-icon="tag"></i> Product Database</button>
+    <button class="nav-btn" data-view="dashboard"><i data-icon="layout-dashboard"></i> Data Analytics</button>
+    <button class="nav-btn" data-view="permissions"><i data-icon="shield"></i> Permissions</button>
+  </aside>
+
+  <div id="sidebarOverlay" class="sidebar-overlay hidden"></div>
+
+<main class="content">
+
+  <div id="actionBar" class="action-bar"></div>
+
+<div id="contentBox" class="content-box"></div>
+
+<div id="globalLoader" class="loader hidden">
+  <div class="spinner"></div>
+  <div class="loader-text">Loading data…</div>
+</div>
+
+</main>
+
+</div>
+
+<div id="modalOverlay" class="hidden">
+  <div id="modalBox"></div>
+</div>
+
+<div id="logoutConfirmOverlay" class="logout-confirm-overlay hidden">
+  <div class="logout-confirm-box">
+    <div class="logout-confirm-icon"><i data-icon="log-out" data-icon-size="22"></i></div>
+    <h3 class="logout-confirm-title">Log Out?</h3>
+    <p class="logout-confirm-text">You'll need to sign in again to access the dashboard.</p>
+    <div class="logout-confirm-actions">
+      <button type="button" id="logoutConfirmCancel" class="logout-confirm-btn logout-confirm-btn-cancel">Cancel</button>
+      <button type="button" id="logoutConfirmOk" class="logout-confirm-btn logout-confirm-btn-danger">Log Out</button>
+    </div>
+  </div>
+</div>
+
+<div id="closeDayModal" class="modal hidden">
+  <div class="modal-content">
+    <h2><i data-icon="lock"></i> Close Inventory Day</h2>
+
+    <p class="muted">
+      This will permanently close today’s inventory and lock the POS.
+    </p>
+
+    <div class="info-box">
+      <div><strong>Date:</strong> <span id="closeDayDate"></span></div>
+      <div><strong>Location:</strong> <span id="closeDayLocation"></span></div>
+    </div>
+
+    <div class="inventory-summary">
+  <h3><i data-icon="package"></i> Remaining Inventory Summary</h3>
+
+  <div class="summary-table">
+    <div class="summary-header">
+      <span>Item</span>
+      <span>Remaining</span>
+    </div>
+
+    <div id="inventorySummaryLoading" class="muted">
+  Loading inventory…
+</div>
+
+    <div id="inventorySummaryList" class="summary-body">
+      </div>
+  </div>
+
+  <div class="summary-footer">
+    <strong>Total Items:</strong>
+    <span id="inventorySummaryCount">0</span>
+  </div>
+</div>
+
+    <label class="checkbox">
+      <input type="checkbox" id="confirmCloseDayCheckbox" />
+      I understand this action cannot be undone
+    </label>
+
+    <div class="modal-actions">
+      <button id="cancelCloseDayBtn" class="btn secondary">Cancel</button>
+      <button id="confirmCloseDayBtn" class="btn danger" disabled>
+        Confirm Close Day
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="adminChatBox" class="hidden" style="
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:360px;
+  height:480px;
+  background:#fff;
+  border-radius:14px;
+  box-shadow:0 15px 40px rgba(0,0,0,.3);
+  flex-direction:column;
+  z-index:9999;
+">
+
+  <div style="
+    padding:12px;
+    font-weight:700;
+    background:#1e40af;
+    color:#fff;
+    border-radius:14px 14px 0 0;
+  ">
+    <i data-icon="message-circle" data-icon-size="15" style="vertical-align:-2px;margin-right:4px"></i>Cashier Chat
+  </div>
+
+  <div style="padding:8px 10px;border-bottom:1px solid #eee;background:#fff">
+    <label style="font-size:11px;color:#666;display:block;margin-bottom:2px">
+      Replying to
+    </label>
+    <select id="adminChatLocationSelect" style="width:100%;padding:4px"></select>
+  </div>
+
+  <div id="adminChatMessages"
+       style="flex:1;overflow-y:auto;padding:10px;background:#f8fafc">
+  </div>
+
+  <div style="display:flex;border-top:1px solid #ddd">
+    <input id="adminChatInput"
+           placeholder="Type reply…"
+           style="flex:1;padding:10px;border:none" />
+    <button onclick="sendAdminChat()"
+            style="padding:10px 14px">
+      Send
+    </button>
+  </div>
+
+</div>
+
+<script type="module" src="admin-close-day.js"></script>
+<script type="module" src="admin.js"></script>
+
+<script type="module" src="demo/bar.js"></script>
+</body>
+</html>

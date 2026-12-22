@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' blob: https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <link rel="stylesheet" href="css/demo.css">
+  <script src="js/demo.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo: Applicants — Puente VA</title>
+  <link rel="canonical" href="https://puenteva.com/applications">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="img/app/icon.svg" type="image/svg+xml">
+  <script src="js/i18n-es.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/embed.js"></script>
+  <meta name="theme-color" content="#1f5c5a">
+  <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Puente VA">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <script src="js/assistant.js" defer></script>
+</head>
+<body data-page="applications">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Puente VA home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Puente VA
+      </a>
+      <nav class="app-nav" aria-label="Account">
+        <a class="app-nav-link" href="dashboard.html" aria-current="page">Dashboard</a>
+        <a class="app-nav-link" href="talent.html">Find specialists</a>
+        <a class="app-nav-link" href="messages.html">Messages <span class="nav-badge" data-unread hidden></span></a>
+        <a class="app-nav-link" href="toolkit.html#hr/pipeline">HR Desk</a>
+        <button type="button" class="btn-link" data-logout>Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="app-main">
+    <div class="wrap">
+      <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+      <p class="small"><a href="dashboard.html">← Back to dashboard</a></p>
+      <div class="app-head">
+        <div>
+          <span class="eyebrow">Applicants</span>
+          <h1 class="app-title" data-job-title>Applicants</h1>
+          <p class="muted" data-views-note></p>
+        </div>
+      </div>
+      <section class="card app-card">
+        <ul class="applicant-list" data-applicants></ul>
+        <div class="empty-state" data-applicants-empty hidden><p><strong>No applications yet.</strong> Specialists see your post on their job board. You can also <a href="talent.html">search the directory</a>.</p></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="upgrade-dialog profile-dialog" data-profile-dialog aria-labelledby="pd-name">
+    <form method="dialog" class="upgrade-close-form"><button class="dialog-close" aria-label="Close">×</button></form>
+    <div data-profile-body></div>
+  </dialog>
+
+  <dialog class="upgrade-dialog compose-dialog" data-compose-dialog aria-labelledby="compose-title">
+    <form method="dialog" class="upgrade-close-form"><button class="dialog-close" aria-label="Close">×</button></form>
+    <span class="eyebrow">New message</span>
+    <h2 id="compose-title" data-compose-title>Message</h2>
+    <p class="small muted" data-compose-credit></p>
+    <form data-compose-form novalidate>
+      <div class="field" data-field>
+        <label for="compose-body">Your message</label>
+        <textarea id="compose-body" name="body" required maxlength="4000" placeholder="Introduce your company and the role, and suggest a time for a video call."></textarea>
+        <p class="field-error"></p>
+      </div>
+      <button type="submit" class="btn btn-primary">Send message</button>
+    </form>
+  </dialog>
+
+  <dialog class="upgrade-dialog" data-upgrade-dialog aria-labelledby="upgrade-title">
+    <form method="dialog" class="upgrade-close-form"><button class="dialog-close" aria-label="Close">×</button></form>
+    <span class="eyebrow">Balance</span>
+    <h2 id="upgrade-title" data-upgrade-title>Add funds</h2>
+    <p class="muted" data-upgrade-message></p>
+    <div class="upgrade-options" data-upgrade-options></div>
+    <p class="small muted">Payments are handled by PayPal; your card and PayPal details never reach Puente VA. Funds don't expire. You're never charged more than your balance.</p>
+    <div class="upgrade-actions" data-upgrade-secondary></div>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+<script src="js/paypal-logo.js" defer></script>
+</body>
+</html>

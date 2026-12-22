@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' blob: https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <link rel="stylesheet" href="css/demo.css">
+  <script src="js/demo.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo: Messages — Puente VA</title>
+  <link rel="canonical" href="https://puenteva.com/messages">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="img/app/icon.svg" type="image/svg+xml">
+  <script src="js/i18n-es.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/embed.js"></script>
+  <meta name="theme-color" content="#1f5c5a">
+  <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Puente VA">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <script src="js/assistant.js" defer></script>
+</head>
+<body data-page="messages">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Puente VA home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Puente VA
+      </a>
+      <nav class="app-nav" aria-label="Account">
+<span data-nav-slot></span>
+        <button type="button" class="btn-link" data-logout>Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="app-main">
+    <div class="wrap">
+      <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+      <h1 class="app-title">Messages</h1>
+      <p class="muted small" data-messages-note></p>
+      <div class="inbox">
+        <section class="card inbox-list-card" aria-labelledby="inbox-h">
+          <h2 id="inbox-h" class="visually-hidden">Conversations</h2>
+          <ul class="inbox-list" data-inbox></ul>
+          <div class="empty-state inbox-empty" data-inbox-empty hidden><p data-inbox-empty-text></p></div>
+        </section>
+        <section class="card thread-card" data-thread aria-live="polite" hidden>
+          <div class="thread-head">
+            <button type="button" class="btn-link thread-back" data-thread-back>← All messages</button>
+            <div>
+              <h2 class="thread-name" data-thread-name></h2>
+              <p class="small muted thread-sub" data-thread-sub></p>
+            </div>
+          </div>
+          <div class="thread-tools" data-thread-tools></div>
+          <ol class="thread-messages" data-thread-messages></ol>
+          <form class="thread-compose" data-thread-form novalidate>
+            <label for="thread-body" class="visually-hidden">Message</label>
+            <textarea id="thread-body" name="body" maxlength="4000" rows="3" placeholder="Write a message…" required></textarea>
+            <button type="submit" class="btn btn-primary">Send</button>
+          </form>
+          <div class="contact-box locked thread-locked" data-thread-locked hidden>
+            <p class="small" data-thread-locked-text>You can't reply in this conversation.</p>
+            <button type="button" class="upgrade-cta" data-thread-upgrade hidden>Add funds</button>
+          </div>
+        </section>
+        <section class="card thread-card thread-placeholder" data-thread-placeholder>
+          <p class="muted">Choose a conversation.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="upgrade-dialog" data-upgrade-dialog aria-labelledby="upgrade-title">
+    <form method="dialog" class="upgrade-close-form"><button class="dialog-close" aria-label="Close">×</button></form>
+    <span class="eyebrow">Balance</span>
+    <h2 id="upgrade-title" data-upgrade-title>Add funds</h2>
+    <p class="muted" data-upgrade-message></p>
+    <div class="upgrade-options" data-upgrade-options></div>
+    <p class="small muted">Payments are handled by PayPal; your card and PayPal details never reach Puente VA. Funds don't expire. You're never charged more than your balance.</p>
+    <div class="upgrade-actions" data-upgrade-secondary></div>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+<script src="js/paypal-logo.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' blob: https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <link rel="stylesheet" href="css/demo.css">
+  <script src="js/demo.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo: Free Construction Schedule Planner (Gantt) | Puente VA</title>
+  <meta name="description" content="A free bilingual Gantt-style schedule planner for construction tasks. Drag bars, link tasks, print or download. Saved in your browser.">
+  <link rel="canonical" href="https://puenteva.com/construction-planner">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Puente VA"><meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Demo: Free Construction Schedule Planner (Gantt) | Puente VA"><meta property="og:description" content="A free bilingual Gantt-style schedule planner for construction tasks. Drag bars, link tasks, print or download. Saved in your browser."><meta property="og:url" content="https://puenteva.com/construction-planner"><meta property="og:image" content="https://puenteva.com/img/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Demo: Free Construction Schedule Planner (Gantt) | Puente VA"><meta name="twitter:description" content="A free bilingual Gantt-style schedule planner for construction tasks. Drag bars, link tasks, print or download. Saved in your browser."><meta name="twitter:image" content="https://puenteva.com/img/og-default.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="img/app/icon.svg" type="image/svg+xml">
+  <script src="js/i18n-es.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/embed.js"></script>
+  <meta name="theme-color" content="#1f5c5a">
+  <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Puente VA">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <script src="js/assistant.js" defer></script>
+<link rel="stylesheet" href="css/vendor/dhtmlxgantt.css"><style>
+.calc-card{border:1px solid var(--line,#d9e2e1);border-radius:16px;padding:20px;margin:16px 0;background:#fff}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.calc-grid label{display:flex;flex-direction:column;font-weight:600;font-size:.9rem;gap:4px}
+.calc-grid label small{font-weight:400;color:#5b6b6a}
+.calc-grid input,.calc-grid select{padding:10px;border:1px solid #b9c6c5;border-radius:10px;font:inherit}
+.calc-out{background:#f3f8f7;border-radius:12px;padding:8px 14px}
+.calc-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #dfe8e7}
+.calc-row:last-child{border-bottom:0}.calc-row small{display:block;color:#5b6b6a;font-weight:400}
+.calc-note{font-size:.88rem;color:#5b6b6a}
+#gantt-here{height:520px;width:100%;border:1px solid #b9c6c5;border-radius:12px;overflow:hidden}
+.pl-bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+@media print{header,footer,.pl-bar,nav{display:none!important}#gantt-here{height:auto}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Construction schedule planner", "url": "https://puenteva.com/construction-planner", "description": "A free bilingual Gantt-style schedule planner for construction tasks. Drag bars, link tasks, print or download. Saved in your browser.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": ["en", "es"], "publisher": {"@type": "Organization", "name": "Puente VA", "url": "https://puenteva.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a free Gantt chart for construction schedules?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. This planner is free, needs no sign-up, and draws phases and tasks on a Gantt chart with English and Spanish task names. Your schedule is saved only in your browser."}}, {"@type": "Question", "name": "How do I add and link tasks?", "acceptedAnswer": {"@type": "Answer", "text": "Click + to add a task, double-click a task to edit it, drag a bar to move it, and drag the circles on a bar to link one task to the next."}}, {"@type": "Question", "name": "Can I share or print the schedule?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use Print to print it or save it as a PDF, or Download JSON to keep a copy you can load again."}}, {"@type": "Question", "name": "Does it calculate the critical path?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a simple bilingual planner for the crew and the office, without automatic scheduling or critical path. For large projects, use it alongside your main scheduling software."}}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Puente VA home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Puente VA
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="news.html">News</a></li>
+          <li><a href="roles.html">Roles</a></li>
+          <li class="nav-drop">
+            <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="nav-career-menu">Learning Resources</button>
+            <ul class="nav-drop-menu" id="nav-career-menu">
+              <li><a href="career.html?c=construction">Construction Basics</a></li>
+              <li><a href="career.html?c=design">Graphic Designing</a></li>
+              <li><a href="career.html?c=spanish">Spanish Learning</a></li>
+              <li><a href="library.html">VA Library</a></li>
+            </ul>
+          </li>
+          <li class="nav-drop">
+            <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="nav-free-menu">Free Tools</button>
+            <ul class="nav-drop-menu" id="nav-free-menu">
+              <li><a href="toolkit.html#career/resume">Resume Builder</a></li>
+              <li><a href="toolkit.html#invoices">Invoice Generator</a></li>
+              <li><a href="toolkit.html#expenses">Expenses Calculator</a></li>
+            </ul>
+          </li>
+          <li class="nav-btn nav-btn-dark"><a href="signup.html?as=employer&amp;next=hire.html">Post a job</a></li>
+          <li class="nav-btn nav-btn-alt"><a href="jobs.html">Find jobs</a></li>
+          <li class="nav-text"><a href="login.html" data-account-link>Log in</a></li>
+          <li class="nav-text"><a href="signup.html" data-signup-link>Sign up</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="legal">
+    <div class="wrap legal-wrap">
+      <header class="legal-head"><span class="eyebrow">Free tools</span><h1>Free construction schedule planner (Gantt)</h1><p>Plan phases and tasks on a Gantt chart with English and Spanish task names. Nothing is uploaded: it stays in your browser.</p></header>
+      
+      <section><div class="pl-bar">
+        <button id="pl-reset" class="btn btn-secondary" type="button">Reset to sample / Ejemplo</button>
+        <button id="pl-clear" class="btn btn-secondary" type="button">Clear all / Borrar todo</button>
+        <button id="pl-json" class="btn btn-secondary" type="button">Download JSON / Descargar</button>
+        <button id="pl-print" class="btn btn-secondary" type="button">Print / Imprimir</button></div>
+        <div id="gantt-here" role="application" aria-label="Schedule chart"></div>
+        <p class="calc-note">Double-click a task to edit it, drag a bar to move it, drag the circles on a bar to link tasks. Click + to add a task. Your schedule is saved only in this browser. / Doble clic para editar, arrastre las barras para moverlas.</p></section>
+      <aside class="calc-card hire-cta" style="border-left:4px solid #1f5c5a"><h2 style="font-size:1.15rem">Hiring? <span lang="es">/ ¿Contratando?</span></h2><p>Keeping schedules for a Spanish-speaking crew? A remote bilingual assistant can update the plan, confirm start times with crew leads and chase suppliers. <a href="construction-estimator-virtual-assistant-cost.html">See what an estimating assistant costs</a> · <a href="outsource-construction-takeoffs.html">How to outsource takeoffs</a> · <a href="construction-office-assistant-job-description.html">Free job description template</a></p><p><a class="btn btn-primary" href="for-employers.html?utm_source=tool&amp;utm_medium=cta">See how Puente VA works for employers</a></p></aside>
+      <section><h2>What this is for</h2>
+        <ul><li>A simple bilingual schedule to share with the crew and the office.</li>
+        <li>Executive assistants can use it to plan site visits, inspections and deliveries.</li>
+        <li>It is a basic planner: no automatic scheduling or critical path.</li></ul></section>
+      <section class="lp-faq" id="faq"><h2>Frequently asked questions</h2><details><summary>Is there a free Gantt chart for construction schedules?</summary><p>Yes. This planner is free, needs no sign-up, and draws phases and tasks on a Gantt chart with English and Spanish task names. Your schedule is saved only in your browser.</p></details><details><summary>How do I add and link tasks?</summary><p>Click + to add a task, double-click a task to edit it, drag a bar to move it, and drag the circles on a bar to link one task to the next.</p></details><details><summary>Can I share or print the schedule?</summary><p>Yes. Use Print to print it or save it as a PDF, or Download JSON to keep a copy you can load again.</p></details><details><summary>Does it calculate the critical path?</summary><p>No. It is a simple bilingual planner for the crew and the office, without automatic scheduling or critical path. For large projects, use it alongside your main scheduling software.</p></details></section>
+      <section class="calc-card"><h2>Ready for the next step? <span lang="es">/ ¿Listo para el siguiente paso?</span></h2>
+        <p>Free to start. Takes about 2 minutes. / Gratis. Toma unos 2 minutos.</p>
+        <p><a class="btn btn-primary" href="signup.html?as=employer&next=hire.html&src=planner">Hire a bilingual assistant</a> <a class="btn btn-secondary" href="signup.html?as=specialist&src=planner">Create a free specialist account</a></p></section>
+      <section><h2>Work in construction in two languages</h2>
+        <p>Hiring a bilingual assistant for your construction company? <a href="for-employers.html">See how Puente VA works for employers</a>. Bilingual and looking for remote work? <a href="jobs.html">Browse open jobs</a>. Learn the words: <a href="construction-spanish.html">Construction Spanish glossary</a>.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="home-footer">
+    <div class="wrap">
+      <ul class="home-footer-links">
+        <li><a href="https://www.facebook.com/groups/1204661668735662" target="_blank" rel="noopener">Join our Facebook group</a></li>
+        <li><a href="construction-spanish.html">Construction Spanish glossary</a></li>
+        <li><a href="construction-spanish-phrases.html">Construction Spanish phrases</a></li>
+        <li><a href="hire-bilingual-assistant-construction.html">Hire a bilingual assistant</a></li>
+        <li><a href="construction-estimator-virtual-assistant-cost.html">Estimating assistant cost</a></li>
+        <li><a href="hispanic-construction-workforce-statistics.html">Hispanic construction workforce stats</a></li>
+        <li><a href="construction-calculators.html">Construction calculators</a></li>
+        <li><a href="construction-planner.html">Schedule planner</a></li>
+        <li><a href="resume-ats-checker.html">Resume ATS checker</a></li>
+        <li><a href="index.html">Home</a></li>
+      </ul>
+      <ul class="home-footer-links home-footer-legal">
+        <li>© <span id="year">2026</span> Puente VA</li>
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth-ui.js?v=20261222b"></script>
+  <script src="js/main.js"></script>
+<script src="js/paypal-logo.js" defer></script>
+<script src="js/vendor/dhtmlxgantt.js"></script><script src="js/planner.js" defer></script>  <script src="js/email-result.js" defer></script>
+</body>
+</html>

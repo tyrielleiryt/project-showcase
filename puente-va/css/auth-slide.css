@@ -1,0 +1,36 @@
+@view-transition {
+  navigation: auto;
+}
+@keyframes auth-out-left {
+  to {
+    transform: translateX(-40px);
+    opacity: 0;
+  }
+}
+@keyframes auth-out-right {
+  to {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+@keyframes auth-in-right {
+  from {
+    transform: translateX(60px);
+    opacity: 0;
+  }
+}
+@keyframes auth-in-left {
+  from {
+    transform: translateX(-60px);
+    opacity: 0;
+  }
+}
+::view-transition-group(root) {
+  animation-duration: .38s;
+  animation-timing-function: cubic-bezier(.22, .8, .2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}

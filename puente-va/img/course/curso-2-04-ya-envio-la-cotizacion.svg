@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="An envelope with a green check mark and a paper plane">
+<rect width="800" height="450" fill="#a24e2c"/>
+<circle cx="700" cy="70" r="150" fill="#b8643f"/><circle cx="60" cy="420" r="170" fill="#b8643f"/>
+<g fill="#ffffff" opacity="0.18"><circle cx="120" cy="90" r="5"/><circle cx="150" cy="120" r="3"/><circle cx="660" cy="380" r="5"/><circle cx="700" cy="350" r="3"/></g>
+<rect x="250" y="150" width="260" height="165" rx="12" fill="#ffffff"/><path d="M256 158 L380.0 249.0 L504 158" fill="none" stroke="#1d5c5a" stroke-width="8" stroke-linejoin="round"/><circle cx="510" cy="150" r="34" fill="#2f9e6e"/><path d="M494 150 L506 162 L528 138" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M560 160 L700 100 L650 230 L615 185 Z" fill="#ffffff"/><path d="M615 185 L700 100 L600 200 Z" fill="#d8e6e5"/><path d="M540 250 Q590 240 600 200" stroke="#ffffff" stroke-width="4" stroke-dasharray="6 10" fill="none" opacity="0.7"/>
+</svg>

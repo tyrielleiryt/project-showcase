@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="demo/bar.css">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Magayon POS">
+
+
+
+<meta name="mobile-web-app-capable" content="yes">
+  <meta charset="UTF-8" />
+  <title>Demo: Magayon SIS | Login</title>
+  <meta name="viewport"
+  content="width=device-width,
+           initial-scale=1.0,
+           maximum-scale=1.0,
+           user-scalable=no" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+  <div class="login-section">
+    <div class="login-card">
+
+      <img src="images/logo.png" class="logo" alt="Magayon Logo">
+      <p class="system-name">Sales and Inventory System</p>
+
+      <h2>Welcome back!</h2>
+      <p class="subtitle">Sign in with your email and password</p>
+
+      <label class="input-label">Email Address</label>
+      <input type="email" id="email" placeholder="Enter your email" autocomplete="username" inputmode="email">
+
+      <label class="input-label">Password</label>
+      <div class="password-wrapper">
+        <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" inputmode="password">
+
+        <span id="togglePassword" class="password-toggle" title="Show/Hide Password">
+          <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg"
+               viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </span>
+      </div>
+
+      <button id="loginBtn" type="button">
+        <span id="btnText">Sign In</span>
+      </button>
+
+      <p id="errorMsg" class="error-message"></p>
+
+      <div class="login-divider"><span>or</span></div>
+
+      <button id="kioskClockInBtn" type="button" class="secondary-btn">
+        <i data-icon="clock"></i> Staff Clock In/Out
+      </button>
+
+      <p class="version">Magayon SIS v1.0</p>
+
+    </div>
+  </div>
+
+  <div class="image-section"></div>
+</div>
+
+<div id="kioskClockInModal" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-header-row">
+      <h2><i data-icon="clock"></i> Staff Clock In/Out</h2>
+      <button type="button" class="modal-close-btn" onclick="window.closeKioskClockIn()"><i data-icon="x"></i></button>
+    </div>
+    <p class="muted" style="margin:-8px 0 14px;font-size:13px">
+      Tap a name, then confirm with fingerprint/Face ID on this tablet.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Staff</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="kioskClockInTable">
+        </tbody>
+    </table>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+<script type="module">
+  import { openKioskClockIn, closeKioskClockIn } from "./kiosk-clockin.js";
+  import { renderIcons } from "./icons.js";
+
+  window.closeKioskClockIn = closeKioskClockIn;
+  document.getElementById("kioskClockInBtn").addEventListener("click", openKioskClockIn);
+  renderIcons();
+</script>
+<script>
+  document.addEventListener("touchend", e => {
+    const el = e.target;
+    if (el.tagName === "INPUT") {
+      el.focus();
+    }
+  });
+</script>
+<script type="module" src="demo/bar.js"></script>
+</body>
+</html>

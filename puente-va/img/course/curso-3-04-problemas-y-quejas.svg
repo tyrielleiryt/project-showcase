@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="An upset speech bubble turning into a calm one with a check mark">
+<rect width="800" height="450" fill="#2c5f8a"/>
+<circle cx="700" cy="70" r="150" fill="#3a74a3"/><circle cx="60" cy="420" r="170" fill="#3a74a3"/>
+<g fill="#ffffff" opacity="0.18"><circle cx="120" cy="90" r="5"/><circle cx="150" cy="120" r="3"/><circle cx="660" cy="380" r="5"/><circle cx="700" cy="350" r="3"/></g>
+<path d="M170 130 L230 110 L270 140 L330 110 L350 160 L390 190 L350 230 L360 280 L300 270 L260 300 L230 260 L170 270 L190 220 L150 190 L190 160 Z" fill="#b8532e"/><text x="270" y="210" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="64" fill="#ffffff">!</text><path d="M410 200 H470 M452 180 L472 200 L452 220" stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="500" y="130" width="200" height="140" rx="70" fill="#ffffff"/><path d="M540 260 L520 300 L580 266 Z" fill="#ffffff"/><path d="M560 200 L590 228 L645 172" stroke="#2f9e6e" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

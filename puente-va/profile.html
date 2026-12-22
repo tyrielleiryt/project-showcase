@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' blob: https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <link rel="stylesheet" href="css/demo.css">
+  <script src="js/demo.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo: My profile — Puente VA</title>
+  <link rel="canonical" href="https://puenteva.com/profile">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="img/app/icon.svg" type="image/svg+xml">
+  <script src="js/view-early.js"></script>
+  <script src="js/i18n-es.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/embed.js"></script>
+  <meta name="theme-color" content="#1f5c5a">
+  <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Puente VA">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <script src="js/assistant.js" defer></script>
+</head>
+<body data-page="profile">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Puente VA home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Puente VA
+      </a>
+      <nav class="app-nav" aria-label="Account">
+        <a class="app-nav-link" href="profile.html" aria-current="page">Dashboard</a>
+        <a class="app-nav-link" href="jobs.html">Find jobs</a>
+        <a class="app-nav-link" href="messages.html">Messages <span class="nav-badge" data-unread hidden></span></a>
+        <a class="app-nav-link" href="career.html">Learning Resources</a>
+        <a class="app-nav-link" href="toolkit.html">Toolkit</a>
+        <button type="button" class="btn-link" data-logout>Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="tk-main dash-main">
+    <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+    <div class="tk-shell">
+      <aside class="tk-side" aria-label="Specialist menu">
+        <p class="tk-side-title">My workspace <span class="tk-free">Free</span></p>
+        <nav class="tk-side-nav">
+          <a href="profile.html" aria-current="page"><span aria-hidden="true">⌂</span> Home</a>
+          <p class="tk-side-group" aria-hidden="true">Work</p>
+          <a href="toolkit.html#eatools" class="tk-in-group" data-also="#ea"><span aria-hidden="true">☀</span> Executive Assistant Tools</a>
+          <a href="toolkit.html#construction" class="tk-in-group" data-also="#estimate,#expense,#tracker,#project,#database,#invoice,#library"><span aria-hidden="true">▤</span> Construction VA Tools</a>
+          <a href="toolkit.html#scheduler" class="tk-in-group"><span aria-hidden="true">▦</span> Scheduler</a>
+          <a href="toolkit.html#mail" class="tk-in-group"><span aria-hidden="true">@</span> Puente Mail</a>
+          <p class="tk-side-group" aria-hidden="true">Clients &amp; pay</p>
+          <a href="toolkit.html#invoices/quick" class="tk-in-group"><span aria-hidden="true">🧾</span> Invoices</a>
+          <a href="messages.html" class="tk-in-group"><span aria-hidden="true">✆</span> Messages</a>
+          <p class="tk-side-group" aria-hidden="true">Grow</p>
+          <a href="jobs.html" class="tk-in-group"><span aria-hidden="true">⌕</span> Find jobs</a>
+          <a href="toolkit.html#career" class="tk-in-group"><span aria-hidden="true">★</span> Job hunt</a>
+          <a href="toolkit.html#career/resume" class="tk-in-group" data-also="#career/resume"><span aria-hidden="true">▤</span> Resume/CV Generator</a>
+          <a href="toolkit.html#career/cover" class="tk-in-group" data-also="#career/cover"><span aria-hidden="true">✉</span> Cover Letter Generator</a>
+          <a href="career.html" class="tk-in-group"><span aria-hidden="true">✦</span> Learning Resources</a>
+          <a href="apply.html" class="tk-in-group"><span aria-hidden="true">✎</span> Edit my profile</a>
+        </nav>
+      </aside>
+
+      <div class="tk-view">
+      <p class="app-loading muted" data-loading>Loading your dashboard…</p>
+
+      <section class="card onboarding" data-no-profile hidden>
+        <span class="eyebrow">Specialist account</span>
+        <h1 class="app-title">You don't have a profile yet</h1>
+        <p class="muted">Create your bilingual construction specialist profile to be found by contractors.</p>
+        <a class="btn btn-primary" href="apply.html">Create my profile</a>
+      </section>
+
+      <div data-app hidden data-mtab="dash">
+      <nav class="m-quick" aria-label="Quick launch">
+        <a href="toolkit.html#construction"><span aria-hidden="true">▤</span> Construction VA Tools</a>
+        <a href="toolkit.html#eatools"><span aria-hidden="true">☀</span> EA Tools</a>
+        <a href="toolkit.html#career/resume"><span aria-hidden="true">▤</span> Resume/CV</a>
+        <a href="toolkit.html#mail"><span aria-hidden="true">@</span> Puente Mail</a>
+        <a href="apply.html"><span aria-hidden="true">✎</span> Edit Profile</a>
+      </nav>
+      <div class="m-seg" role="tablist" aria-label="Dashboard sections">
+        <button type="button" role="tab" data-mtab-btn="dash" aria-selected="true">Dashboard</button>
+        <button type="button" role="tab" data-mtab-btn="prof" aria-selected="false">Profile &amp; Trust</button>
+      </div>
+      <section class="vh" data-vh aria-label="Today's work"></section>
+      <div class="tk-head">
+        <div class="tk-who-wrap">
+          <span class="eyebrow">Specialist dashboard</span>
+          <div class="tk-who">
+            <a class="tk-who-photo" data-who-photo href="apply.html#step-profile" aria-label="Change my photo"></a>
+            <div class="tk-who-text">
+              <div class="tk-who-namerow">
+                <h2 class="tk-title" data-name></h2>
+                <span class="tk-status" data-status-wrap>
+                  <button type="button" class="tk-status-chip tier-badge" data-status-chip aria-expanded="false" aria-controls="status-pop" aria-haspopup="dialog"></button>
+                  <div class="tk-status-pop" id="status-pop" role="dialog" aria-labelledby="status-h" hidden>
+                    <span class="tk-status-arrow" aria-hidden="true"></span>
+                    <div class="sub-head"><h2 id="status-h">Status</h2><span class="tier-badge" data-status-badge></span><button type="button" class="tk-status-x" data-status-close aria-label="Close">×</button></div>
+            <p class="tk-status-msg" data-status-msg></p>
+            <ul class="tk-status-todo" data-status-todo></ul>
+            <p class="sub-status small muted" data-status-text></p>
+            <div class="sub-upgrade">
+              <button type="button" class="btn btn-secondary btn-block" data-pause hidden></button>
+            </div>
+                  </div>
+                </span>
+              </div>
+              <p class="tk-sub profile-headline" data-headline></p>
+            </div>
+            <a class="btn btn-secondary tk-who-edit" href="apply.html"><span aria-hidden="true">✎</span> Edit</a>
+          </div>
+        </div>
+        <div class="tk-actions"><a class="btn btn-primary" href="jobs.html">Find jobs</a></div>
+      </div>
+      <div class="tk-stats dash-stats dash-stats-bar" data-dash-stats></div>
+      <form class="dash-search" data-dash-search role="search" aria-label="Search roles and jobs">
+        <span class="dash-search-ic" aria-hidden="true"></span>
+        <input type="search" name="q" placeholder="Search roles, skills or jobs" aria-label="Search roles, skills or jobs" autocomplete="off">
+      </form>
+      <section class="tk-tip dash-attention" data-dash-attention hidden aria-label="Needs your attention"></section>
+      <section class="dash-strength is-highlight" aria-labelledby="strength-h" data-strength hidden>
+        <div class="dash-strength-head"><div><h2 id="strength-h">Finish your profile</h2><p class="small">Verified, complete profiles get more messages from clients.</p></div><strong class="dash-strength-pct" data-strength-pct></strong></div>
+        <div class="dash-meter" aria-hidden="true"><span data-strength-bar></span></div>
+        <ul class="dash-steps" data-strength-list></ul>
+      </section>
+      <nav class="dash-shortcuts" data-dash-shortcuts aria-label="Shortcuts"></nav>
+      <section class="dash-forme" aria-labelledby="forme-h" data-forme hidden>
+        <div class="dash-forme-head"><h2 id="forme-h">Jobs for you</h2><a class="small" href="jobs.html">See all jobs →</a></div>
+        <ul class="dash-forme-list" data-forme-list></ul>
+      </section>
+      <section class="dash-roles" data-dash-roles></section>
+      <details class="card app-card dash-fold dash-insights" data-dash-insights hidden>
+        <summary class="app-card-head"><h2 id="insights-h">Your analytics</h2><span class="small dash-fold-status" data-insights-status>Last 30 days</span></summary>
+        <div data-dash-insights-body></div>
+      </details>
+      <div class="app-grid dash-grid is-single">
+        <div class="app-col">
+          <section class="card app-card" aria-labelledby="myapps-h" data-dash-recent hidden>
+            <div class="app-card-head"><h2 id="myapps-h">Your latest applications</h2><a class="small" href="toolkit.html#career">See all →</a></div>
+            <ul class="dash-recent" data-dash-recent-list></ul>
+          </section>
+
+          <h2 class="dash-section-title">Your profile</h2>
+          <details class="card app-card dash-fold" id="preview" aria-labelledby="preview-h">
+            <summary class="app-card-head"><h2 id="preview-h">What contractors see</h2><span class="small dash-fold-status" data-fold="preview">Your email, phone and full name are never shown</span></summary>
+            <div data-public-card></div>
+          </details>
+
+          <details class="card app-card dash-fold" id="alerts" aria-labelledby="alerts-h">
+            <summary class="app-card-head"><h2 id="alerts-h">Job alerts</h2><span class="small dash-fold-status" data-fold="alerts">Hear about new jobs first</span></summary>
+            <div data-alerts></div>
+          </details>
+
+          <details class="card app-card dash-fold" id="voice" aria-labelledby="voice-h">
+            <summary class="app-card-head"><h2 id="voice-h">Voice introduction</h2><span class="small dash-fold-status" data-fold="voice">Clients hear you in English and Spanish</span></summary>
+            <div data-voices></div>
+          </details>
+
+          <details class="card app-card dash-fold" id="verify" aria-labelledby="verify-h">
+            <summary class="app-card-head"><h2 id="verify-h">ID verification</h2><span class="small dash-fold-status" data-fold="verify">Free · employers see an “ID verified” badge</span></summary>
+            <div data-verify></div>
+          </details>
+
+          <details class="card app-card dash-fold" id="skills" aria-labelledby="skills-h">
+            <summary class="app-card-head"><h2 id="skills-h">Rate your skills</h2><span class="small dash-fold-status" data-fold="skills">Shown as “self-rated”</span></summary>
+            <div data-skill-ratings></div>
+          </details>
+
+          <details class="card app-card dash-fold" id="reviews" aria-labelledby="myrev-h">
+            <summary class="app-card-head"><h2 id="myrev-h">Your reviews</h2><span class="small dash-fold-status" data-fold="reviews">From employers who hired you</span></summary>
+            <div data-my-reviews></div>
+          </details>
+        </div>
+
+      </div>
+      </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/roles.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/profile-mobile.js"></script>
+  <script src="js/toolkit-bar.js"></script>
+  <script src="js/dash-roles.js"></script>
+  <script src="js/side-app.js"></script>
+  <script src="js/hscroll.js"></script>
+<script src="js/paypal-logo.js" defer></script>
+<script src="js/tk-invmath.js" defer></script>
+<script src="js/va-home.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="A calendar page for yesterday and a site incident report">
+<rect width="800" height="450" fill="#a24e2c"/>
+<circle cx="700" cy="70" r="150" fill="#b8643f"/><circle cx="60" cy="420" r="170" fill="#b8643f"/>
+<g fill="#ffffff" opacity="0.18"><circle cx="120" cy="90" r="5"/><circle cx="150" cy="120" r="3"/><circle cx="660" cy="380" r="5"/><circle cx="700" cy="350" r="3"/></g>
+<rect x="180" y="100" width="190" height="230" rx="14" fill="#ffffff"/><rect x="180" y="100" width="190" height="60" rx="14" fill="#26343a"/><rect x="180" y="140" width="190" height="20" fill="#26343a"/><text x="275" y="140" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="26" fill="#ffffff">AYER</text><text x="275" y="270" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="96" fill="#b8532e">13</text><path d="M520 110 L620 290 L420 290 Z" fill="#f2b632" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/><rect x="514" y="170" width="12" height="70" rx="6" fill="#26343a"/><circle cx="520" cy="262" r="8" fill="#26343a"/>
+</svg>
